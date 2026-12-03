@@ -63,6 +63,10 @@
 .rv-dots { display: flex; gap: 8px; }
 .rv-dots button { width: 10px; height: 10px; padding: 0; border: 0; background: rgba(10,10,10,.2); cursor: pointer; transition: width .3s, background .3s; }
 .rv-dots button[aria-current="true"] { width: 28px; background: var(--a); }
+.rv-dots button { position: relative; }
+.rv-dots button::after { content: ""; position: absolute; inset: -17px -4px; } /* 44px tall tap area, same look */
+.rv-more { position: relative; }
+.rv-more::after { content: ""; position: absolute; inset: -12px -8px; } /* 44px tap area, same look */
 .rv-dots button:focus-visible { outline: 3px solid var(--a); outline-offset: 3px; }
 
 @media (min-width: 900px) {

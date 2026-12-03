@@ -332,7 +332,7 @@ def build_page(city):
         "@type": "WebPage",
         "url": "{url}",
         "name": "Home Service Marketing in {full} | Field Force Media",
-        "description": "Field Force Media provides expert marketing for home service businesses in {full}. Meta ads, custom websites, branding, and direct mail engineered to grow your revenue."
+        "description": "Field Force Media provides expert marketing for home service businesses in {full}. Custom websites, Google and Meta ads, branding, and direct mail engineered to grow your revenue."
       }}
     ]
   }}
@@ -369,7 +369,7 @@ def build_page(city):
   <meta charset="UTF-8" />
 {ga}  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Home Service Marketing in {short} | Field Force Media</title>
-  <meta name="description" content="Home service marketing in {full}: Meta ads, custom websites, branding and direct mail from Field Force Media. Book a free strategy call." />
+  <meta name="description" content="Home service marketing in {full}: custom websites, Google and Meta ads, branding and direct mail from Field Force Media. Book a free strategy call." />
   <link rel="canonical" href="{url}" />
   <link rel="icon" href="/favicon.ico?v=2" sizes="any" />
   <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png?v=2" />

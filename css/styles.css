@@ -1522,6 +1522,9 @@ h1, h2, h3, h4 {
     padding: 10px 8px;
     margin-left: auto;
   }
+  /* invisible hit area so the whole tap target is at least 44x44 (no visual change) */
+  .nav-toggle { position: relative; }
+  .nav-toggle::after { content: ""; position: absolute; inset: -5px -3px; }
   /* Mobile menu top offset matches nav height */
   .mobile-menu { top: 64px; }
   .mobile-nav-links a {
