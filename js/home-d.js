@@ -1,42 +1,9 @@
-/* Field Force home: desktop layer (>= 1024px). Hero site stack, featured-site showcase,
+/* Field Force home: desktop layer (>= 1024px). Featured-site showcase,
    pinned "How it works" and scroll entrances. Phones never run any of this. */
 (function () {
   var desk = window.matchMedia('(min-width: 1024px)');
   if (!desk.matches) return;
   var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-
-  var SITES = {
-    island: { name: 'Island Scape North Shore', dom: 'islandscapeoahu.com' },
-    slate: { name: 'Slate Window Washing', dom: 'slatewindowwashing.com' },
-    pacific: { name: 'Pacific Breeze Window Cleaning', dom: 'pacificbreezewindowcleaning.com' },
-    rrp: { name: 'Red Rock Palms', dom: 'redrockpalms.com' }
-  };
-
-  /* ---- Hero: laptop + phone that cycle through sites we built (images load on desktop only) ---- */
-  var hero = document.querySelector('.hero-sites');
-  if (hero) {
-    var keys = hero.dataset.sites.split(',');
-    var bScr = hero.querySelector('.hs-browser .hs-screen'), pScr = hero.querySelector('.hs-phone .hs-screen');
-    var url = hero.querySelector('.hs-url'), nm = hero.querySelector('.hs-name');
-    var mk = function (wrap, k, kind, i) {
-      var im = new Image();
-      im.alt = ''; im.decoding = 'async';
-      if (i > 0) im.loading = 'lazy';
-      im.src = 'images/work/' + k + '-' + kind + '.jpg';
-      wrap.appendChild(im); return im;
-    };
-    var bImgs = keys.map(function (k, i) { return mk(bScr, k, 'd', i); });
-    var pImgs = keys.map(function (k, i) { return mk(pScr, k, 'm', i); });
-    var cur = 0;
-    var show = function (i) {
-      bImgs.forEach(function (im, j) { im.classList.toggle('on', j === i); });
-      pImgs.forEach(function (im, j) { im.classList.toggle('on', j === i); });
-      var s = SITES[keys[i]] || {};
-      url.textContent = s.dom || ''; nm.textContent = s.name || '';
-    };
-    show(0);
-    if (!reduce) setInterval(function () { if (!document.hidden) { cur = (cur + 1) % keys.length; show(cur); } }, 4200);
-  }
 
   /* ---- Featured site: pick a thumbnail, or let it rotate (pauses on hover and off-screen) ---- */
   var sd = document.getElementById('showD');
