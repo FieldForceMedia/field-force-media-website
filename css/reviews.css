@@ -1,5 +1,6 @@
-/* Google reviews: every 5-star review on one slow, endless rail (Josh 2026-12-03).
-   Hover, tap-hold or keyboard focus pauses it so a review can be read. Reduced motion: a swipeable row. */
+/* Google reviews: every 5-star review in a 3D wheel, the same coverflow feel as the video testimonials
+   on the Results page (Josh 2026-12-03). The middle card sits forward; its neighbours sit back, turned
+   and dimmed. Turns by itself, swipe or arrows to move. Without JS it's a plain swipe row. */
 .revs { overflow: hidden; }
 .rv-head { display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 1.4rem 3rem; }
 .rv-head .lp-h { margin: 0; }
@@ -14,32 +15,66 @@
 .rv-stars { display: flex; gap: 2px; margin: 0; }
 .rv-stars svg { width: 15px; height: 15px; fill: #F5B400; }
 
-.rv-rail { margin-top: 2.6rem; overflow: hidden; outline-offset: -3px;
-  -webkit-mask-image: linear-gradient(90deg, transparent, #000 6%, #000 94%, transparent);
-          mask-image: linear-gradient(90deg, transparent, #000 6%, #000 94%, transparent); }
-.rv-move { display: flex; width: max-content; animation: rv-x 70s linear infinite; }
-.rv-rail:hover .rv-move, .rv-rail:focus-within .rv-move, .rv-rail:active .rv-move { animation-play-state: paused; }
-@keyframes rv-x { to { transform: translateX(-50%); } }
-.rv-set { display: flex; align-items: flex-start; gap: 18px; list-style: none; margin: 0; padding: 0 18px 0 0; }
-
-.rv-card { --cut: 22px; flex: none; width: min(80vw, 380px); display: flex; flex-direction: column; gap: 1rem; padding: 1.6rem 1.5rem 1.4rem; background: var(--paper); color: var(--fg); }
+/* Card: compact, same height for every review. Long ones show 4 lines + "Read more". */
+.rv-card { --cut: 16px; position: relative; display: flex; flex-direction: column; gap: 0.6rem; padding: 1.1rem 1.15rem 1.05rem; background: var(--paper); color: var(--fg); }
+.rv-who { display: flex; align-items: center; gap: 0.6rem; margin: 0; }
+.rv-who i { flex: none; width: 34px; height: 34px; display: grid; place-items: center; background: #0A0A0A; color: #fff; font: 800 0.74rem 'Montserrat', sans-serif; font-style: normal; }
+.rv-id { min-width: 0; flex: 1; }
+.rv-who b { display: block; font: 800 0.86rem/1.2 'Montserrat', sans-serif; letter-spacing: -0.01em; }
+.rv-id span { display: block; font-size: 0.74rem; line-height: 1.3; color: var(--muted); }
+.rv-gs { flex: none; width: 18px; height: 18px; align-self: flex-start; }
+.rv-card .rv-stars svg { width: 13px; height: 13px; }
 .rv-card blockquote { margin: 0; }
-.rv-card blockquote p { margin: 0; font-size: 1rem; line-height: 1.6; }
-.rv-who { display: flex; align-items: center; gap: 0.75rem; margin: 0; }
-.rv-who i { flex: none; width: 40px; height: 40px; display: grid; place-items: center; background: #0A0A0A; color: #fff; font: 800 0.86rem 'Montserrat', sans-serif; font-style: normal; }
-.rv-who b { display: block; font: 800 0.95rem 'Montserrat', sans-serif; letter-spacing: -0.01em; }
-.rv-id span { display: block; font-size: 0.82rem; color: var(--muted); margin-top: 1px; }
+.rv-card blockquote p { margin: 0; font-size: 0.9rem; line-height: 1.5; min-height: calc(4 * 1.5em);
+  display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 4; overflow: hidden; }
+.rv-card.is-open blockquote p { -webkit-line-clamp: unset; display: block; }
+.rv-more { align-self: flex-start; margin: -0.15rem 0 0; padding: 0.2rem 0; background: none; border: 0; color: var(--a); font: 700 0.8rem 'Inter', sans-serif; cursor: pointer; text-decoration: underline; text-underline-offset: 3px; }
+.rv-more:focus-visible { outline: 2px solid var(--a); outline-offset: 2px; }
+
+/* Without JS: a swipe row */
+.rv-flow { margin-top: 2.6rem; }
+.rv-stage { display: flex; gap: 14px; list-style: none; margin: 0 -20px; padding: 0 20px 4px; overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none; }
+.rv-stage::-webkit-scrollbar { display: none; }
+.rv-stage .rv-card { flex: 0 0 min(76vw, 300px); scroll-snap-align: center; }
+.rv-ctrl { display: none; }
+
+/* With JS: the wheel */
+.rv-flow.is-wheel .rv-stage { display: grid; overflow: visible; margin: 0; padding: 0; perspective: 1400px; touch-action: pan-y; }
+.rv-flow.is-wheel .rv-card { grid-area: 1 / 1; justify-self: center; align-self: start; width: min(74vw, 290px);
+  transition: transform .7s cubic-bezier(.22,.8,.2,1), opacity .7s, filter .7s; will-change: transform;
+  transform: scale(.6); opacity: 0; pointer-events: none; }
+.rv-flow.is-wheel .rv-card.p0 { transform: none; opacity: 1; z-index: 3; pointer-events: auto; box-shadow: 0 18px 40px rgba(10,10,10,.12); }
+.rv-flow.is-wheel .rv-card.n1 { transform: translateX(76%) scale(.86) rotateY(-18deg); opacity: .5; filter: saturate(.6); z-index: 2; pointer-events: auto; cursor: pointer; }
+.rv-flow.is-wheel .rv-card.m1 { transform: translateX(-76%) scale(.86) rotateY(18deg); opacity: .5; filter: saturate(.6); z-index: 2; pointer-events: auto; cursor: pointer; }
+.rv-flow.is-wheel .rv-card.n2 { transform: translateX(128%) scale(.7) rotateY(-28deg); opacity: 0; z-index: 1; }
+.rv-flow.is-wheel .rv-card.m2 { transform: translateX(-128%) scale(.7) rotateY(28deg); opacity: 0; z-index: 1; }
+
+/* side cards stay solid (no see-through text); a white veil sets them back */
+.rv-flow.is-wheel .rv-card::after { content: ""; position: absolute; inset: 0; background: #fff; opacity: 0; transition: opacity .7s; pointer-events: none; }
+.rv-flow.is-wheel .rv-card.n1, .rv-flow.is-wheel .rv-card.m1 { opacity: 1; filter: none; }
+.rv-flow.is-wheel .rv-card.n1::after, .rv-flow.is-wheel .rv-card.m1::after { opacity: .55; }
+.rv-flow.is-wheel .rv-card.n2::after, .rv-flow.is-wheel .rv-card.m2::after { opacity: .8; }
+
+.rv-flow.is-wheel .rv-ctrl { display: flex; align-items: center; justify-content: center; gap: 1.1rem; margin-top: 1.6rem; }
+.rv-nav { width: 44px; height: 44px; display: grid; place-items: center; background: #0A0A0A; border: 0; color: #fff; cursor: pointer; transition: background .2s; }
+.rv-nav:hover { background: var(--a); }
+.rv-nav:focus-visible { outline: 3px solid var(--a); outline-offset: 3px; }
+.rv-nav svg { width: 22px; height: 22px; fill: none; stroke: currentColor; stroke-width: 2.4; stroke-linecap: square; }
+.rv-dots { display: flex; gap: 8px; }
+.rv-dots button { width: 10px; height: 10px; padding: 0; border: 0; background: rgba(10,10,10,.2); cursor: pointer; transition: width .3s, background .3s; }
+.rv-dots button[aria-current="true"] { width: 28px; background: var(--a); }
+.rv-dots button:focus-visible { outline: 3px solid var(--a); outline-offset: 3px; }
 
 @media (min-width: 900px) {
-  .rv-rail { margin-top: 3.4rem; }
-  .rv-card { width: 400px; padding: 1.9rem 1.8rem 1.6rem; }
-  .rv-card blockquote p { font-size: 1.04rem; }
+  .rv-flow { margin-top: 3rem; }
+  .rv-flow.is-wheel .rv-card { width: 340px; padding: 1.3rem 1.35rem 1.2rem; }
+  .rv-flow.is-wheel .rv-card.n1 { transform: translateX(88%) scale(.88) rotateY(-16deg); }
+  .rv-flow.is-wheel .rv-card.m1 { transform: translateX(-88%) scale(.88) rotateY(16deg); }
+  .rv-flow.is-wheel .rv-card.n2 { transform: translateX(166%) scale(.76) rotateY(-24deg); opacity: 1; }
+  .rv-flow.is-wheel .rv-card.m2 { transform: translateX(-166%) scale(.76) rotateY(24deg); opacity: 1; }
+  .rv-card blockquote p { font-size: 0.94rem; }
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .rv-rail { overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none; -webkit-mask-image: none; mask-image: none; padding: 0 20px; }
-  .rv-rail::-webkit-scrollbar { display: none; }
-  .rv-move { animation: none; }
-  .rv-set[aria-hidden] { display: none; }
-  .rv-card { scroll-snap-align: start; }
+  .rv-flow.is-wheel .rv-card { transition: opacity .2s; }
 }
