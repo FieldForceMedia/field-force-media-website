@@ -16,7 +16,7 @@
     var SUF = reduce ? ['-d', '-m'] : ['-dfull', '-mfull'];
     var src = function (k, i) { return 'images/work/' + k + SUF[i] + '.jpg'; };
     var parts = desk ? [0, 1] : [1];
-    var idx = 0, token = 0, anims = [], showMs = 0, cycle = 0, auto = true, hovering = false, visible = false, started = false;
+    var idx = 0, token = 0, anims = [], showMs = 0, cycle = 0, auto = true, visible = false, started = false;
     var cache = {};
     var load = function (k) {
       if (!cache[k]) {
@@ -29,35 +29,43 @@
     };
     var bars = function (i, v) { ts.forEach(function (t, j) { var bar = t.querySelector('.sd-bar'); bar.style.transform = j === i ? 'scaleX(' + v + ')' : ''; }); };
 
-    /* Section-by-section scroll, the same stops on laptop and phone so they stay in sync. */
-    var GLIDE = 1000, HOLD = 1100, START = 300, END = 1300, BACK = 1500;
+    /* Section-by-section scroll. Each thumbnail carries data-stops: [desktop top, phone top] of the same
+       section in each capture, so the laptop and the phone always land on the same section together. */
+    var HOLD = 800, START = 250, END = 1000, BACK = 1200;
     var scroll = function () {
       anims.forEach(function (an) { an.cancel(); }); anims = []; showMs = 0;
       if (reduce) return;
-      var lead = desk ? [dImg, dScr] : [mImg, mScr];
-      var dist = Math.max(0, lead[0].offsetHeight - lead[1].clientHeight);
-      var step = lead[1].clientHeight * 0.85;
-      var n = Math.max(1, Math.min(9, Math.round(dist / step)));
-      var T = START + n * GLIDE + (n - 1) * HOLD + END + BACK, t = START, stops = [{ f: 0, at: 0 }, { f: 0, at: START }];
-      for (var s = 1; s <= n; s++) {
-        t += GLIDE; stops.push({ f: s / n, at: t, glide: true });
-        t += s < n ? HOLD : END; stops.push({ f: s / n, at: t });
+      var dDist = Math.max(0, dImg.offsetHeight - dScr.clientHeight), mDist = Math.max(0, mImg.offsetHeight - mScr.clientHeight);
+      var dS = dImg.offsetWidth / 1440, mS = mImg.offsetWidth / 390;
+      var raw = [];
+      try { raw = JSON.parse(ts[idx].dataset.stops || '[]'); } catch (e) {}
+      var leadScr = desk ? dScr.clientHeight : mScr.clientHeight, pts = [[0, 0]];
+      raw.forEach(function (p) {
+        var d = Math.min(dDist, p[0] * dS), m = Math.min(mDist, p[1] * mS), last = pts[pts.length - 1];
+        if ((desk ? d - last[0] : m - last[1]) > leadScr * 0.35) pts.push([d, m]);
+      });
+      if (pts.length < 2) pts.push([dDist, mDist]); /* no section data: top to bottom */
+      /* timeline: glides take longer for longer jumps, short holds in between */
+      var t = START, times = [[0, 0], [START, 0]];
+      for (var i = 1; i < pts.length; i++) {
+        var jump = desk ? pts[i][0] - pts[i - 1][0] : pts[i][1] - pts[i - 1][1];
+        t += Math.max(650, Math.min(1300, 450 + jump * 0.9)); times.push([t, i, 'glide']);
+        t += i < pts.length - 1 ? HOLD : END; times.push([t, i]);
       }
-      stops.push({ f: 0, at: T, back: true });
-      var frames = function (d) {
-        return stops.map(function (st, i) {
-          var next = stops[i + 1];
-          return { transform: 'translateY(' + (-d * st.f).toFixed(1) + 'px)', offset: st.at / T, easing: next ? (next.glide || next.back ? 'cubic-bezier(.45,0,.2,1)' : 'linear') : 'linear' };
+      var T = t + BACK; times.push([T, 0, 'glide']);
+      var frames = function (col) {
+        return times.map(function (tm, j) {
+          var next = times[j + 1];
+          return { transform: 'translateY(' + (-pts[tm[1]][col]).toFixed(1) + 'px)', offset: tm[0] / T, easing: next && next[2] ? 'cubic-bezier(.45,0,.2,1)' : 'linear' };
         });
       };
-      [[dImg, dScr], [mImg, mScr]].forEach(function (p) {
+      [[dImg, dScr, 0], [mImg, mScr, 1]].forEach(function (p) {
         if (!p[1].clientHeight) return; /* hidden on this screen size */
-        var d = Math.max(0, p[0].offsetHeight - p[1].clientHeight);
-        var an = p[0].animate(frames(d), { duration: T, iterations: Infinity });
-        if (hovering || !visible || document.hidden) an.pause();
+        var an = p[0].animate(frames(p[2]), { duration: T, iterations: Infinity });
+        if (!visible || document.hidden) an.pause();
         anims.push(an);
       });
-      cycle = T; showMs = T - BACK; /* move on after it reaches the bottom and holds */
+      cycle = T; showMs = T - BACK; /* move on after the last section has been shown */
     };
 
     var pick = function (i, user) {
@@ -90,8 +98,8 @@
 
     /* One clock: the scroll animation drives the progress bar and moves on when a site has been shown. */
     var tick = function () {
-      /* on screen and not hovered = always moving (guards against a pause that raced the first load) */
-      if (!hovering && !document.hidden) anims.forEach(function (an) { if (an.playState === 'paused') an.play(); });
+      /* on screen = always moving (guards against a pause that raced the first load) */
+      if (!document.hidden) anims.forEach(function (an) { if (an.playState === 'paused') an.play(); });
       if (auto && anims[0] && showMs) {
         var prog = Math.min(1, ((anims[0].currentTime || 0) % cycle) / showMs);
         bars(idx, prog);
@@ -99,16 +107,12 @@
       }
       if (visible) requestAnimationFrame(tick);
     };
-    var setPlay = function () { anims.forEach(function (an) { if (hovering || !visible || document.hidden) an.pause(); else an.play(); }); };
+    var setPlay = function () { anims.forEach(function (an) { if (!visible || document.hidden) an.pause(); else an.play(); }); };
 
     ts.forEach(function (b, i) {
       b.addEventListener('click', function () { pick(i, true); });
       b.addEventListener('mouseenter', function () { load(b.dataset.k); });
     });
-    if (desk) {
-      stage.addEventListener('mouseenter', function () { hovering = true; setPlay(); });
-      stage.addEventListener('mouseleave', function () { hovering = false; setPlay(); });
-    }
     document.addEventListener('visibilitychange', setPlay);
     if ('IntersectionObserver' in window) {
       /* load the first site well before it scrolls into view, so it is already moving when it appears */
