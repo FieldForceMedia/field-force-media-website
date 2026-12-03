@@ -30,7 +30,7 @@
     var bars = function (i, v) { ts.forEach(function (t, j) { var bar = t.querySelector('.sd-bar'); bar.style.transform = j === i ? 'scaleX(' + v + ')' : ''; }); };
 
     /* Section-by-section scroll, the same stops on laptop and phone so they stay in sync. */
-    var GLIDE = 1100, HOLD = 1500, END = 1600, BACK = 1700;
+    var GLIDE = 1000, HOLD = 1100, START = 300, END = 1300, BACK = 1500;
     var scroll = function () {
       anims.forEach(function (an) { an.cancel(); }); anims = []; showMs = 0;
       if (reduce) return;
@@ -38,7 +38,7 @@
       var dist = Math.max(0, lead[0].offsetHeight - lead[1].clientHeight);
       var step = lead[1].clientHeight * 0.85;
       var n = Math.max(1, Math.min(9, Math.round(dist / step)));
-      var T = n * (GLIDE + HOLD) + END + BACK, t = HOLD, stops = [{ f: 0, at: 0 }, { f: 0, at: HOLD }];
+      var T = START + n * GLIDE + (n - 1) * HOLD + END + BACK, t = START, stops = [{ f: 0, at: 0 }, { f: 0, at: START }];
       for (var s = 1; s <= n; s++) {
         t += GLIDE; stops.push({ f: s / n, at: t, glide: true });
         t += s < n ? HOLD : END; stops.push({ f: s / n, at: t });
@@ -90,6 +90,8 @@
 
     /* One clock: the scroll animation drives the progress bar and moves on when a site has been shown. */
     var tick = function () {
+      /* on screen and not hovered = always moving (guards against a pause that raced the first load) */
+      if (!hovering && !document.hidden) anims.forEach(function (an) { if (an.playState === 'paused') an.play(); });
       if (auto && anims[0] && showMs) {
         var prog = Math.min(1, ((anims[0].currentTime || 0) % cycle) / showMs);
         bars(idx, prog);
@@ -109,6 +111,9 @@
     }
     document.addEventListener('visibilitychange', setPlay);
     if ('IntersectionObserver' in window) {
+      /* load the first site well before it scrolls into view, so it is already moving when it appears */
+      var pre = new IntersectionObserver(function (es) { if (es[0].isIntersecting && !started) { started = true; pick(0); pre.disconnect(); } }, { rootMargin: '900px 0px' });
+      pre.observe(sd);
       new IntersectionObserver(function (es) {
         es.forEach(function (e) {
           var was = visible; visible = e.isIntersecting;
@@ -116,7 +121,7 @@
           setPlay();
           if (visible && !was) requestAnimationFrame(tick);
         });
-      }, { threshold: 0.25 }).observe(sd);
+      }, { threshold: 0 }).observe(stage);
     } else { pick(0); }
   }
 
