@@ -33,3 +33,11 @@
 }
 /* First + last name side by side on phones too (shorter form) */
 @media (min-width: 340px) and (max-width: 768px) { .book2-form .form-row { grid-template-columns: 1fr 1fr; gap: 12px; } }
+
+/* Booking calendar first, short call-back form second (Josh 2026-12-03: research-backed, fewer fields + instant booking) */
+.book2-h { font-family: 'Montserrat', sans-serif; font-weight: 800; font-size: 1.25rem; letter-spacing: -0.02em; margin: 0; color: #fff; text-transform: none; }
+.book2-sub { color: var(--white-70); font-size: 0.92rem; line-height: 1.55; margin: 6px 0 16px; }
+.book2-cal { background: #fff; margin: 0 -18px 8px; min-height: 620px; }
+.book2-or { display: flex; align-items: center; gap: 12px; margin: 28px 0 4px; color: #fff; font: 800 1.05rem 'Montserrat', sans-serif; }
+.book2-or::before, .book2-or::after { content: ""; flex: 1; height: 1px; background: rgba(255,255,255,0.14); }
+@media (min-width: 900px) { .book2-cal { margin: 0 -40px 8px; } }
