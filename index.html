@@ -198,6 +198,7 @@
   <link rel="stylesheet" href="css/lp.css" />
   <link rel="stylesheet" href="css/home-m.css" />
   <link rel="stylesheet" href="/css/fx.css" />
+  <link rel="stylesheet" href="css/home-d.css" />
 </head>
 <body>
 
@@ -341,14 +342,21 @@
   <div class="w2">
     <h2 class="lp-h" id="do-h">What we do.</h2>
     <ul class="do-list">
-      <li><a href="services.html"><b>Paid ads</b><span>Meta and Google ads that reach homeowners in your area who are ready to book.</span></a></li>
       <li><a href="services.html"><b>Websites</b><span>Phone-first sites that rank locally and send every quote request straight to you.</span></a></li>
+      <li><a href="services.html"><b>Paid ads</b><span>Google and Meta ads that reach homeowners in your area who are ready to book.</span></a></li>
       <li><a href="services.html"><b>Branding</b><span>Logo, colors and type that make you look like the established choice.</span></a></li>
       <li><a href="services.html"><b>Direct mail</b><span>Door hangers, EDDM and yard signs where your customers live.</span></a></li>
     </ul>
     <p class="do-trades">For <a href="lawn-care-marketing.html">lawn care</a>, <a href="window-cleaning-marketing.html">window cleaning</a>, <a href="pest-control-marketing.html">pest control</a>, <a href="permanent-lighting-marketing.html">permanent lighting</a> and every other home service trade.</p>
-    <div class="sites" aria-label="Sites we've built">
-      <h3>Sites we've built</h3>
+  </div>
+</section>
+
+<!-- SITES WE'VE BUILT: its own section, apart from the services list (Josh 2026-12-02) -->
+<section class="h2s s-light s-white hsec sites-sec" aria-labelledby="sites-h">
+  <div class="w2">
+    <div class="sites">
+      <h2 class="lp-h" id="sites-h">Sites we've built.</h2>
+      <p class="sites-lede">Phone-first websites for the trades, wired so every quote request goes straight to the owner.</p>
       <ul class="sites-row" tabindex="0" aria-label="Sites we've built, swipe for more">
         <li><a href="https://slatewindowwashing.com" target="_blank" rel="noopener"><img src="images/work/slate-t.jpg" alt="" loading="lazy" decoding="async" width="400" height="250"><span>Slate Window Washing</span></a></li>
         <li><a href="https://islandscapeoahu.com" target="_blank" rel="noopener"><img src="images/work/island-t.jpg" alt="" loading="lazy" decoding="async" width="400" height="250"><span>Island Scape North Shore</span></a></li>
@@ -357,14 +365,39 @@
         <li><div><img src="images/work/triumph-t.jpg" alt="" loading="lazy" decoding="async" width="400" height="250"><span>Triumph Services</span></div></li>
         <li><div><img src="images/work/source-t.jpg" alt="" loading="lazy" decoding="async" width="400" height="250"><span>Source Pest Control</span></div></li>
       </ul>
+      <!-- Desktop: one big featured site (browser + phone) that changes as you pick or as it rotates -->
+      <div class="show-d" id="showD">
+        <div class="sd-stage">
+          <div class="sd-shot">
+          <figure class="sd-browser"><div class="hs-chrome"><i></i><i></i><i></i><span class="hs-url sd-url">slatewindowwashing.com</span></div><div class="sd-screen"><img class="sd-img" src="images/work/slate-d.jpg" alt="Slate Window Washing website on a laptop" width="1440" height="900" loading="lazy" decoding="async"></div></figure>
+          <figure class="sd-phone"><div class="sd-mscreen"><img class="sd-mimg" src="images/work/slate-m.jpg" alt="" width="390" height="844" loading="lazy" decoding="async"></div></figure>
+          </div>
+          <div class="sd-info" aria-live="polite">
+            <p class="sd-count"><span class="sd-n">1</span> of 6</p>
+            <h4 class="sd-name">Slate Window Washing</h4>
+            <p class="sd-where">Summerlin, NV. Website</p>
+            <p class="sd-desc">A premium site for a one-owner window crew, with a squeegee you can wipe the hero glass with.</p>
+            <a class="h2-link sd-link" href="https://slatewindowwashing.com" target="_blank" rel="noopener">Visit slatewindowwashing.com</a>
+          </div>
+        </div>
+        <div class="sd-thumbs" role="group" aria-label="Pick a site to preview">
+          <button type="button" class="sd-t on" aria-pressed="true" data-k="slate" data-name="Slate Window Washing" data-where="Summerlin, NV. Website" data-desc="A premium site for a one-owner window crew, with a squeegee you can wipe the hero glass with." data-dom="slatewindowwashing.com"><img src="images/work/slate-t.jpg" alt="" loading="lazy" decoding="async" width="400" height="250"><span>Slate Window Washing</span><i class="sd-bar"></i></button>
+          <button type="button" class="sd-t" aria-pressed="false" data-k="island" data-name="Island Scape North Shore" data-where="North Shore, O'ahu. Website" data-desc="Our own flagship: the site, branding and ads behind 17.5x revenue growth in 14 months." data-dom="islandscapeoahu.com"><img src="images/work/island-t.jpg" alt="" loading="lazy" decoding="async" width="400" height="250"><span>Island Scape North Shore</span><i class="sd-bar"></i></button>
+          <button type="button" class="sd-t" aria-pressed="false" data-k="pacific" data-name="Pacific Breeze Window Cleaning" data-where="O'ahu, HI. Website" data-desc="A phone-first site for the #1 rated window cleaning crew on O'ahu, with an interactive island service map and a tracked quote form." data-dom="pacificbreezewindowcleaning.com"><img src="images/work/pacific-t.jpg" alt="" loading="lazy" decoding="async" width="400" height="250"><span>Pacific Breeze</span><i class="sd-bar"></i></button>
+          <button type="button" class="sd-t" aria-pressed="false" data-k="rrp" data-name="Red Rock Palms" data-where="St. George, UT. Website" data-desc="Palm care specialists with a full site and service-area pages across southern Utah." data-dom=""><img src="images/work/rrp-t.jpg" alt="" loading="lazy" decoding="async" width="400" height="250"><span>Red Rock Palms</span><i class="sd-bar"></i></button>
+          <button type="button" class="sd-t" aria-pressed="false" data-k="triumph" data-name="Triumph Services" data-where="Metro Detroit, MI. Website" data-desc="A twelve-page site for exterior cleaning and holiday lighting across Metro Detroit." data-dom=""><img src="images/work/triumph-t.jpg" alt="" loading="lazy" decoding="async" width="400" height="250"><span>Triumph Services</span><i class="sd-bar"></i></button>
+          <button type="button" class="sd-t" aria-pressed="false" data-k="source" data-name="Source Pest Control" data-where="Temecula, CA. Website" data-desc="A fast, call-first site that sends every quote request straight to the owner." data-dom=""><img src="images/work/source-t.jpg" alt="" loading="lazy" decoding="async" width="400" height="250"><span>Source Pest Control</span><i class="sd-bar"></i></button>
+        </div>
+      </div>
     </div>
   </div>
 </section>
 
 <!-- HOW IT WORKS -->
-<section class="h2s s-dark hsec" aria-labelledby="how-h">
+<section class="h2s s-dark hsec how-sec" id="how" aria-labelledby="how-h">
   <div class="w2">
     <h2 class="lp-h" id="how-h">How it works.</h2>
+    <div class="how-track" aria-hidden="true"><i></i></div>
     <ol class="how">
       <li><b>Strategy call</b><span>30 minutes, free. We find where your growth is, with or without us.</span></li>
       <li><b>We build it</b><span>Website, ads and brand, connected into one system.</span></li>
@@ -376,8 +409,11 @@
 
 <!-- FAQ (all closed) -->
 <section class="h2s s-light hsec" aria-labelledby="faq-h">
-  <div class="w2">
-    <h2 class="lp-h" id="faq-h">Questions.</h2>
+  <div class="w2 faq-grid">
+    <div class="faq-side">
+      <h2 class="lp-h" id="faq-h">Questions.</h2>
+      <p class="faq-help">Don't see yours? Call or text <a href="tel:+13855433158">(385) 543-3158</a>.</p>
+    </div>
     <div class="faq2 faq3">
 
       <details class="faq-item">
@@ -437,8 +473,8 @@
       <div class="footer-col">
         <h4>Services</h4>
         <ul>
-          <li><a href="services.html">Paid Advertising</a></li>
           <li><a href="services.html">Website Design</a></li>
+          <li><a href="services.html">Paid Advertising</a></li>
           <li><a href="services.html">Brand Identity</a></li>
           <li><a href="services.html">Direct Mail</a></li>
           <li><a href="services.html">Marketing Strategy</a></li>
@@ -472,6 +508,7 @@
 <script src="js/main.js"></script>
 <script src="js/home.js"></script>
 <script src="js/rcards.js"></script>
+<script src="js/home-d.js" defer></script>
 
 <script src="/js/fx.js" defer></script>
 <!-- GoHighLevel chat + phone widget -->
