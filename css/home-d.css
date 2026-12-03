@@ -1,0 +1,109 @@
+/* Field Force home: desktop layer (Josh 2026-12-02: "more animation on scroll, less dead space" on desktop).
+   Phones keep the short mobile layout; everything here is >= 1024px. Motion is off for reduced-motion users. */
+
+.hero-sites, .show-d, .how-track, .faq-help { display: none; }
+
+@media (min-width: 1024px) {
+  /* ---------- Hero: the sites we build, not an empty right half ---------- */
+  .hero3 .hero2-grid { grid-template-columns: 1fr 1fr; gap: 4.5rem; }
+  .hero3 .hero2-mark { display: none; }
+  .hero3 h1 { font-size: clamp(3.4rem, 4.7vw, 5rem); max-width: 12ch; }
+  .hero-sites { display: block; position: relative; padding: 0 0 3.2rem 2.6rem; }
+  .hs-browser { margin: 0; background: #151515; box-shadow: 0 40px 90px rgba(0,0,0,.55), 0 0 0 1px rgba(255,255,255,.06); clip-path: polygon(0 0, calc(100% - var(--cut)) 0, 100% var(--cut), 100% 100%, 0 100%); }
+  .hs-chrome { display: flex; align-items: center; gap: 7px; padding: 11px 14px; background: #1d1d1d; }
+  .hs-chrome i { width: 10px; height: 10px; border-radius: 50%; background: #3a3a3a; display: block; }
+  .hs-url { margin-left: 10px; font: 500 0.76rem 'Inter', sans-serif; color: rgba(255,255,255,.5); }
+  .hs-screen { position: relative; overflow: hidden; background: #0f0f0f; }
+  .hs-browser .hs-screen { aspect-ratio: 16 / 10; }
+  .hs-screen img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: top; opacity: 0; transition: opacity .9s ease, transform 6s linear; transform: scale(1.04); }
+  .hs-screen img.on { opacity: 1; transform: scale(1); }
+  .hs-phone { position: absolute; left: 0; bottom: 0; width: 27%; margin: 0; padding: 7px; background: #1d1d1d; border-radius: 26px; box-shadow: 0 30px 60px rgba(0,0,0,.6), 0 0 0 1px rgba(255,255,255,.08); }
+  .hs-phone .hs-screen { aspect-ratio: 390 / 844; border-radius: 20px; }
+  .hs-cap { position: absolute; right: 0; bottom: 0; margin: 0; font-size: 0.86rem; color: var(--muted); }
+  .hs-cap b { color: var(--fg); font-weight: 600; transition: opacity .4s; }
+
+  /* ---------- What we do: a big featured site instead of six small tiles ---------- */
+  .sites { margin-top: 4.5rem; }
+  .sites h3 { font-family: 'Montserrat', sans-serif; font-weight: 900; font-size: 1.9rem; letter-spacing: -0.03em; margin: 0 0 2rem; }
+  .sites .sites-row { display: none; }
+  .show-d { display: block; }
+  .sd-stage { display: grid; grid-template-columns: 1.65fr 1fr; gap: 5.5rem; align-items: center; }
+  .sd-shot { position: relative; padding-right: 4%; }
+  .sd-browser { margin: 0; background: #0A0A0A; box-shadow: 0 30px 70px rgba(10,10,10,.22); }
+  .sd-browser .hs-chrome { background: #1b1b1b; }
+  .sd-img { display: block; width: 100%; height: auto; aspect-ratio: 1440 / 900; object-fit: cover; object-position: top; }
+  .sd-phone { position: absolute; right: -2.4rem; bottom: -2.6rem; width: 22%; margin: 0; padding: 6px; background: #0A0A0A; border-radius: 24px; box-shadow: 0 24px 50px rgba(10,10,10,.35); }
+  .sd-mimg { display: block; width: 100%; height: auto; aspect-ratio: 390 / 844; object-fit: cover; object-position: top; border-radius: 18px; }
+  .sd-count { margin: 0 0 1rem; font-size: 0.9rem; color: var(--muted); font-variant-numeric: tabular-nums; }
+  .sd-name { font-family: 'Montserrat', sans-serif; font-weight: 900; font-size: clamp(1.9rem, 2.6vw, 2.5rem); letter-spacing: -0.035em; line-height: 1.04; margin: 0 0 0.6rem; }
+  .sd-where { color: var(--a); font-weight: 700; margin: 0 0 1.1rem; }
+  .sd-desc { color: var(--muted); font-size: 1.06rem; line-height: 1.65; margin: 0 0 1.6rem; max-width: 40ch; }
+  .sd-link[hidden] { display: none; }
+  .sd-thumbs { display: grid; grid-template-columns: repeat(6, 1fr); gap: 14px; margin-top: 4.4rem; }
+  .sd-t { position: relative; background: var(--tone); border: 0; padding: 0 0 0.2rem; text-align: left; cursor: pointer; color: var(--fg); font: 700 0.82rem 'Montserrat', sans-serif; letter-spacing: -0.01em; transition: transform .25s cubic-bezier(.2,.8,.2,1); }
+  .sd-t img { display: block; width: 100%; height: auto; aspect-ratio: 16 / 10; object-fit: cover; object-position: top; opacity: .55; transition: opacity .25s; }
+  .sd-t span { display: block; padding: 0.7rem 0.75rem 0.55rem; }
+  .sd-t:hover { transform: translateY(-4px); }
+  .sd-t:hover img, .sd-t.on img { opacity: 1; }
+  .sd-t.on span { color: var(--a); }
+  .sd-bar { position: absolute; left: 0; bottom: 0; height: 3px; width: 100%; background: var(--a); transform: scaleX(0); transform-origin: left; }
+  .sd-t.on .sd-bar { transform: scaleX(1); }
+  .show-d.auto .sd-t.on .sd-bar { animation: sdbar var(--sd-ms, 6500ms) linear forwards; }
+  .show-d.paused .sd-t.on .sd-bar { animation-play-state: paused; }
+  @keyframes sdbar { from { transform: scaleX(0); } to { transform: scaleX(1); } }
+  .sd-swap .sd-img { animation: sdin .7s cubic-bezier(.2,.8,.2,1); }
+  .sd-swap .sd-phone { animation: sdphone .8s cubic-bezier(.2,.8,.2,1); }
+  .sd-swap .sd-info > * { animation: sdtext .6s cubic-bezier(.2,.8,.2,1) both; }
+  .sd-swap .sd-info > :nth-child(2) { animation-delay: 60ms; } .sd-swap .sd-info > :nth-child(3) { animation-delay: 110ms; }
+  .sd-swap .sd-info > :nth-child(4) { animation-delay: 160ms; } .sd-swap .sd-info > :nth-child(5) { animation-delay: 210ms; }
+  @keyframes sdin { from { opacity: .2; transform: scale(1.025); } to { opacity: 1; transform: none; } }
+  @keyframes sdphone { from { opacity: 0; transform: translateY(40px); } to { opacity: 1; transform: none; } }
+  @keyframes sdtext { from { opacity: 0; transform: translateY(14px); } to { opacity: 1; transform: none; } }
+
+  /* ---------- How it works: the section holds still while 1 -> 2 -> 3 draw in ---------- */
+  .how-track { display: block; position: relative; height: 4px; margin: 3.4rem 0 0; background: rgba(255,255,255,.1); }
+  .how-track i { position: absolute; inset: 0 auto 0 0; width: calc(var(--p, 1) * 100%); background: var(--accent); }
+  .how-sec .how { position: relative; margin-top: 2.6rem; }
+  .how-sec .how li { position: relative; grid-template-columns: 4.6rem 1fr; }
+  .how-sec .how li::after { content: ""; position: absolute; left: 0; top: calc(-2.6rem - 10px); width: 16px; height: 16px; background: var(--accent); clip-path: polygon(0 0, 70% 0, 100% 30%, 100% 100%, 30% 100%, 0 70%); transition: background .35s, transform .35s cubic-bezier(.2,.8,.2,1); }
+  .how-sec .how li::before { font-size: 5.4rem; transition: color .45s, transform .45s cubic-bezier(.2,.8,.2,1); }
+  .how-sec .how b { font-size: 1.75rem; }
+  .how-sec .how span { font-size: 1.12rem; max-width: 28ch; }
+  .how-sec .how li > * { transition: opacity .45s, transform .45s cubic-bezier(.2,.8,.2,1); }
+  .how-sec .how-btn { transition: opacity .5s, transform .5s cubic-bezier(.2,.8,.2,1); }
+  .how-sec .w2 { width: min(1200px, calc(100% - 56px)); }
+
+  /* ---------- FAQ: question list beside the heading, not a narrow column ---------- */
+  .faq-grid { display: grid; grid-template-columns: 0.8fr 1.5fr; gap: 5rem; align-items: start; }
+  .faq-side { position: sticky; top: 120px; }
+  .faq-help { display: block; color: var(--muted); font-size: 1.02rem; line-height: 1.6; margin: 1.4rem 0 0; max-width: 30ch; }
+  .faq-help a { white-space: nowrap; color: var(--fg); font-weight: 600; text-decoration: underline; text-decoration-color: var(--a); text-decoration-thickness: 2px; text-underline-offset: 4px; }
+  .faq-grid .faq3 { margin: 0; max-width: none; }
+}
+
+/* Sticky needs the page itself to scroll: 'hidden' on html/body makes body a scroll container and breaks it.
+   'clip' cuts sideways overflow the same way without that. (Browsers without clip don't get the pin; see home-d.js.) */
+@supports (overflow: clip) {
+  @media (min-width: 1024px) { html, body { overflow-x: clip; } }
+}
+
+/* Pinned steps only when motion is welcome: three screens of scroll, the steps hold still while they draw. */
+@media (min-width: 1024px) and (prefers-reduced-motion: no-preference) {
+  .how-sec.pin { height: 250vh; padding: 0; }
+  .how-sec.pin .how-pin { position: sticky; top: 0; height: 100vh; display: flex; align-items: center; }
+  .how-sec.pin .how-pin > .w2 { width: min(1200px, calc(100% - 56px)); }
+  .how-sec.pin .how li:not(.lit) > * { opacity: .28; transform: translateY(10px); }
+  .how-sec.pin .how li:not(.lit)::before { color: rgba(255,255,255,.16); }
+  .how-sec.pin .how li:not(.lit)::after { background: rgba(255,255,255,.18); transform: scale(.8); }
+  .how-sec.pin .how li.lit::before { transform: translateY(-4px); }
+  .how-sec.pin:not(.done) .how-btn { opacity: 0; transform: translateY(14px); pointer-events: none; }
+
+  /* Entrances on desktop: headings and blocks rise once as they come into view. */
+  .d-rv { opacity: 0; transform: translateY(34px); transition: opacity .8s cubic-bezier(.2,.8,.2,1), transform .8s cubic-bezier(.2,.8,.2,1); transition-delay: var(--d, 0ms); }
+  .d-rv.in { opacity: 1; transform: none; }
+  .hero-sites .hs-browser { animation: hsB 1.1s .15s cubic-bezier(.2,.8,.2,1) both; }
+  .hero-sites .hs-phone { animation: hsP 1.1s .45s cubic-bezier(.2,.8,.2,1) both; }
+  .hero-sites .hs-cap { animation: sdtext .8s .9s cubic-bezier(.2,.8,.2,1) both; }
+  @keyframes hsB { from { opacity: 0; transform: translateX(60px); } to { opacity: 1; transform: none; } }
+  @keyframes hsP { from { opacity: 0; transform: translateY(70px); } to { opacity: 1; transform: none; } }
+}
