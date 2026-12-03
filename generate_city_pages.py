@@ -363,11 +363,15 @@ def build_page(city):
         f'      <li><a href="../services.html"><b>{n}</b><span>{d}</span></a></li>' for n, d in services
     )
 
+    # 2026-12-03: thin near-duplicate city pages are noindexed (Google doorway-page policy); only Salt Lake City stays indexed
+    robots = "" if city.get("slug") == "salt-lake-city-ut" else '  <meta name="robots" content="noindex, follow" />'
+
     return f"""<!DOCTYPE html>
 <html lang="en">
 <head>
   <meta charset="UTF-8" />
 {ga}  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+{robots}
   <title>Home Service Marketing in {short} | Field Force Media</title>
   <meta name="description" content="Home service marketing in {full}: custom websites, Google and Meta ads, branding and direct mail from Field Force Media. Book a free strategy call." />
   <link rel="canonical" href="{url}" />
