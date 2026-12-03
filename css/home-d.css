@@ -36,12 +36,17 @@
 @keyframes sdin { from { opacity: .25; } to { opacity: 1; } }
 @keyframes sdtext { from { opacity: 0; transform: translateY(14px); } to { opacity: 1; transform: none; } }
 
-/* Phones: one big phone, the details under it, thumbnails to swipe and tap */
+/* Phones: the same laptop + phone pair as desktop, scaled down; details under it, thumbnails to swipe and tap */
 @media (max-width: 1023px) {
-  .sd-browser, .sd-count { display: none; }
-  .sd-shot { display: flex; justify-content: center; }
-  .sd-phone { width: min(64%, 250px); }
-  .sd-info { margin-top: 1.6rem; }
+  .sd-count { display: none; }
+  .sd-shot { position: relative; padding: 0 15% 0 0; max-width: 520px; }
+  .sd-browser { margin: 0; background: #0A0A0A; box-shadow: 0 18px 40px rgba(10,10,10,.2); }
+  .hs-chrome { padding: 7px 10px; gap: 5px; }
+  .hs-chrome i { width: 7px; height: 7px; }
+  .hs-url { font-size: 0.62rem; margin-left: 6px; }
+  .sd-phone { position: absolute; right: 0; bottom: -14px; width: 26%; padding: 3px; border-radius: 14px; }
+  .sd-mscreen { border-radius: 11px; }
+  .sd-info { margin-top: 2rem; }
   .sd-thumbs { display: flex; gap: 10px; overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none; margin: 1.6rem -20px 0; padding: 0 20px 4px; scroll-padding: 0 20px; }
   .sd-thumbs::-webkit-scrollbar { display: none; }
   .sd-t { flex: 0 0 42%; scroll-snap-align: start; min-height: 44px; }

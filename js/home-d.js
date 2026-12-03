@@ -12,10 +12,10 @@
     var stage = sd.querySelector('.sd-stage');
     var el = function (c) { return sd.querySelector(c); };
     var dImg = el('.sd-img'), mImg = el('.sd-mimg'), dScr = el('.sd-screen'), mScr = el('.sd-mscreen');
-    /* full-page captures scroll; reduced-motion visitors get the first screen only. Phones never load the laptop image. */
+    /* full-page captures scroll; reduced-motion visitors get the first screen only. */
     var SUF = reduce ? ['-d', '-m'] : ['-dfull', '-mfull'];
     var src = function (k, i) { return 'images/work/' + k + SUF[i] + '.jpg'; };
-    var parts = desk ? [0, 1] : [1];
+    var parts = [0, 1]; /* laptop + phone at every width */
     var idx = 0, token = 0, anims = [], showMs = 0, cycle = 0, auto = true, visible = false, started = false;
     var cache = {};
     var load = function (k) {
@@ -39,16 +39,16 @@
       var dS = dImg.offsetWidth / 1440, mS = mImg.offsetWidth / 390;
       var raw = [];
       try { raw = JSON.parse(ts[idx].dataset.stops || '[]'); } catch (e) {}
-      var leadScr = desk ? dScr.clientHeight : mScr.clientHeight, pts = [[0, 0]];
+      var leadScr = dScr.clientHeight, pts = [[0, 0]];
       raw.forEach(function (p) {
         var d = Math.min(dDist, p[0] * dS), m = Math.min(mDist, p[1] * mS), last = pts[pts.length - 1];
-        if ((desk ? d - last[0] : m - last[1]) > leadScr * 0.35) pts.push([d, m]);
+        if (d - last[0] > leadScr * 0.35) pts.push([d, m]);
       });
       if (pts.length < 2) pts.push([dDist, mDist]); /* no section data: top to bottom */
       /* timeline: glides take longer for longer jumps, short holds in between */
       var t = START, times = [[0, 0], [START, 0]];
       for (var i = 1; i < pts.length; i++) {
-        var jump = desk ? pts[i][0] - pts[i - 1][0] : pts[i][1] - pts[i - 1][1];
+        var jump = (pts[i][0] - pts[i - 1][0]) * (desk ? 1 : 760 / Math.max(1, dImg.offsetWidth));
         t += Math.max(650, Math.min(1300, 450 + jump * 0.9)); times.push([t, i, 'glide']);
         t += i < pts.length - 1 ? HOLD : END; times.push([t, i]);
       }
