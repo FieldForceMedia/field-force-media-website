@@ -1,25 +1,26 @@
-/* Field Force home: desktop layer (>= 1024px). Featured-site showcase,
-   "How it works" draw-in and scroll entrances. Phones never run any of this. */
+/* Field Force home: motion layer. Featured-site showcase (laptop + phone on desktop, one phone on
+   mobile), "How it works" draw-in, and scroll entrances. Everything is skipped for reduced motion. */
 (function () {
-  var desk = window.matchMedia('(min-width: 1024px)');
-  if (!desk.matches) return;
   var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var desk = window.matchMedia('(min-width: 1024px)').matches;
 
-  /* ---- Featured site: pick a thumbnail, or let it rotate (pauses on hover and off-screen) ---- */
+  /* ---- Featured site: pick a thumbnail, or let it rotate. Each site scrolls the way our story
+     highlights do: glide to the next section, hold so it can be read, glide on. ---- */
   var sd = document.getElementById('showD');
   if (sd) {
     var ts = Array.prototype.slice.call(sd.querySelectorAll('.sd-t'));
     var stage = sd.querySelector('.sd-stage');
     var el = function (c) { return sd.querySelector(c); };
     var dImg = el('.sd-img'), mImg = el('.sd-mimg'), dScr = el('.sd-screen'), mScr = el('.sd-mscreen');
-    /* full-page captures scroll; reduced-motion visitors get the first screen only */
+    /* full-page captures scroll; reduced-motion visitors get the first screen only. Phones never load the laptop image. */
     var SUF = reduce ? ['-d', '-m'] : ['-dfull', '-mfull'];
     var src = function (k, i) { return 'images/work/' + k + SUF[i] + '.jpg'; };
-    var idx = 0, token = 0, anims = [], showMs = 0, auto = true, hovering = false, visible = false, started = false;
+    var parts = desk ? [0, 1] : [1];
+    var idx = 0, token = 0, anims = [], showMs = 0, cycle = 0, auto = true, hovering = false, visible = false, started = false;
     var cache = {};
     var load = function (k) {
       if (!cache[k]) {
-        cache[k] = Promise.all([0, 1].map(function (i) {
+        cache[k] = Promise.all(parts.map(function (i) {
           var im = new Image(); im.src = src(k, i);
           return im.decode ? im.decode().catch(function () {}) : new Promise(function (r) { im.onload = im.onerror = r; });
         }));
@@ -28,35 +29,47 @@
     };
     var bars = function (i, v) { ts.forEach(function (t, j) { var bar = t.querySelector('.sd-bar'); bar.style.transform = j === i ? 'scaleX(' + v + ')' : ''; }); };
 
-    /* Down slowly, hold at the bottom, glide back up, repeat. Laptop and phone share one clock. */
+    /* Section-by-section scroll, the same stops on laptop and phone so they stay in sync. */
+    var GLIDE = 1100, HOLD = 1500, END = 1600, BACK = 1700;
     var scroll = function () {
-      anims.forEach(function (an) { an.cancel(); }); anims = [];
+      anims.forEach(function (an) { an.cancel(); }); anims = []; showMs = 0;
       if (reduce) return;
-      var dDist = Math.max(0, dImg.offsetHeight - dScr.clientHeight), mDist = Math.max(0, mImg.offsetHeight - mScr.clientHeight);
-      var down = Math.min(26000, Math.max(10000, dDist / 130 * 1000)); /* steady, about 130px a second */
-      var T = down / 0.76;
-      var frames = function (dist) { return [
-        { transform: 'translateY(0)', offset: 0 }, { transform: 'translateY(0)', offset: 0.04 },
-        { transform: 'translateY(' + (-dist) + 'px)', offset: 0.80 },
-        { transform: 'translateY(' + (-dist) + 'px)', offset: 0.86, easing: 'ease-in-out' }, { transform: 'translateY(0)', offset: 1 }
-      ]; };
-      [[dImg, dDist], [mImg, mDist]].forEach(function (p) {
-        var an = p[0].animate(frames(p[1]), { duration: T, iterations: Infinity, easing: 'linear' });
-        if (hovering || !visible) an.pause();
+      var lead = desk ? [dImg, dScr] : [mImg, mScr];
+      var dist = Math.max(0, lead[0].offsetHeight - lead[1].clientHeight);
+      var step = lead[1].clientHeight * 0.85;
+      var n = Math.max(1, Math.min(9, Math.round(dist / step)));
+      var T = n * (GLIDE + HOLD) + END + BACK, t = HOLD, stops = [{ f: 0, at: 0 }, { f: 0, at: HOLD }];
+      for (var s = 1; s <= n; s++) {
+        t += GLIDE; stops.push({ f: s / n, at: t, glide: true });
+        t += s < n ? HOLD : END; stops.push({ f: s / n, at: t });
+      }
+      stops.push({ f: 0, at: T, back: true });
+      var frames = function (d) {
+        return stops.map(function (st, i) {
+          var next = stops[i + 1];
+          return { transform: 'translateY(' + (-d * st.f).toFixed(1) + 'px)', offset: st.at / T, easing: next ? (next.glide || next.back ? 'cubic-bezier(.45,0,.2,1)' : 'linear') : 'linear' };
+        });
+      };
+      [[dImg, dScr], [mImg, mScr]].forEach(function (p) {
+        if (!p[1].clientHeight) return; /* hidden on this screen size */
+        var d = Math.max(0, p[0].offsetHeight - p[1].clientHeight);
+        var an = p[0].animate(frames(d), { duration: T, iterations: Infinity });
+        if (hovering || !visible || document.hidden) an.pause();
         anims.push(an);
       });
-      showMs = T * 0.86; /* move on once it has reached the bottom and held */
+      cycle = T; showMs = T - BACK; /* move on after it reaches the bottom and holds */
     };
 
     var pick = function (i, user) {
-      if (user) { auto = false; }
+      if (user) auto = false;
       idx = i; var b = ts[i], k = b.dataset.k, mine = ++token;
       ts.forEach(function (o, j) { o.classList.toggle('on', j === i); o.setAttribute('aria-pressed', j === i ? 'true' : 'false'); });
       bars(i, auto ? 0 : 1);
+      if (user && !desk) { var tr = ts[i].parentNode; tr.scrollTo({ left: ts[i].offsetLeft - 20, behavior: 'smooth' }); }
       load(k).then(function () {
         if (mine !== token) return; /* a newer pick won */
-        var ready = 0, go = function () {
-          if (++ready < 2 || mine !== token) return;
+        var need = parts.length, ready = 0, go = function () {
+          if (++ready < need || mine !== token) return;
           el('.sd-url').textContent = b.dataset.dom || '';
           el('.sd-n').textContent = String(i + 1);
           el('.sd-name').textContent = b.dataset.name; el('.sd-where').textContent = b.dataset.where; el('.sd-desc').textContent = b.dataset.desc;
@@ -66,20 +79,19 @@
           scroll();
           load(ts[(i + 1) % ts.length].dataset.k); /* get the next one ready */
         };
-        [[dImg, 0], [mImg, 1]].forEach(function (p) {
-          var want = src(k, p[1]);
-          if (p[0].getAttribute('src') === want && p[0].complete) { go(); return; }
-          p[0].onload = go; p[0].src = want;
+        parts.forEach(function (pi) {
+          var im = pi ? mImg : dImg, want = src(k, pi);
+          if (im.getAttribute('src') === want && im.complete) { go(); return; }
+          im.onload = go; im.src = want;
         });
         dImg.alt = b.dataset.name + ' website on a laptop';
       });
     };
 
-    /* One clock: the scroll animation. Drives the progress bar and moves on when a site has been shown. */
+    /* One clock: the scroll animation drives the progress bar and moves on when a site has been shown. */
     var tick = function () {
       if (auto && anims[0] && showMs) {
-        var t = (anims[0].currentTime || 0) % (showMs / 0.86);
-        var prog = Math.min(1, t / showMs);
+        var prog = Math.min(1, ((anims[0].currentTime || 0) % cycle) / showMs);
         bars(idx, prog);
         if (prog >= 1) { showMs = 0; pick((idx + 1) % ts.length); }
       }
@@ -91,8 +103,10 @@
       b.addEventListener('click', function () { pick(i, true); });
       b.addEventListener('mouseenter', function () { load(b.dataset.k); });
     });
-    stage.addEventListener('mouseenter', function () { hovering = true; setPlay(); });
-    stage.addEventListener('mouseleave', function () { hovering = false; setPlay(); });
+    if (desk) {
+      stage.addEventListener('mouseenter', function () { hovering = true; setPlay(); });
+      stage.addEventListener('mouseleave', function () { hovering = false; setPlay(); });
+    }
     document.addEventListener('visibilitychange', setPlay);
     if ('IntersectionObserver' in window) {
       new IntersectionObserver(function (es) {
@@ -103,25 +117,25 @@
           if (visible && !was) requestAnimationFrame(tick);
         });
       }, { threshold: 0.25 }).observe(sd);
-    }
+    } else { pick(0); }
   }
 
-  /* ---- How it works: plays once when it comes into view (line draws 1 -> 2 -> 3, then the button) ---- */
+  /* ---- How it works: plays once when it comes into view (1 -> 2 -> 3, then the button) ---- */
   var how = document.getElementById('how');
   if (how && !reduce && 'IntersectionObserver' in window && how.getBoundingClientRect().top > window.innerHeight * 0.7) {
     how.classList.add('anim');
     var hio = new IntersectionObserver(function (es) {
       es.forEach(function (e) { if (e.isIntersecting) { how.classList.add('play'); hio.disconnect(); } });
-    }, { threshold: 0.45 });
+    }, { threshold: desk ? 0.45 : 0.25 });
     hio.observe(how);
   }
 
-  /* ---- Entrances: headings, service list, results cards, questions ---- */
+  /* ---- Entrances: headings and blocks rise once as they come into view ---- */
   if (!reduce && 'IntersectionObserver' in window) {
-    var groups = [
-      ['.hsec .lp-h', 0], ['.lp-lede', 80], ['.do-list li', 90], ['.do-trades', 0], ['.sites-lede', 80], ['.show-d', 120],
-      ['.rcard', 110], ['.faq-help', 120], ['.faq3 .faq-item', 60], ['.cta3 .h2-title', 0], ['.cta3 p, .cta3 .hb', 90]
-    ];
+    var groups = desk
+      ? [['.hsec .lp-h', 0], ['.lp-lede', 80], ['.do-list li', 90], ['.do-trades', 0], ['.sites-lede', 80], ['.show-d', 120],
+         ['.rcard', 110], ['.faq-help', 120], ['.faq3 .faq-item', 60], ['.cta3 .h2-title', 0], ['.cta3 p, .cta3 .hb', 90]]
+      : [['.hsec .lp-h', 0], ['.do-list li', 70], ['.sites-lede', 60], ['.show-d', 80], ['.faq-help', 60], ['.faq3 .faq-item', 50], ['.cta3 .h2-title', 0]];
     var io = new IntersectionObserver(function (es) {
       es.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } });
     }, { threshold: 0.12, rootMargin: '0px 0px -8% 0px' });
