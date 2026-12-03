@@ -19,7 +19,9 @@
 .book2-list li { position: relative; padding-left: 22px; color: var(--white-70); font-size: 0.95rem; line-height: 1.55; }
 .book2-list li::before { content: ""; position: absolute; left: 0; top: 0.5em; width: 10px; height: 10px; background: var(--gold); clip-path: polygon(0 0, 70% 0, 100% 30%, 100% 100%, 30% 100%, 0 70%); }
 .book2-facts .contact-item:last-child { border-bottom: 0; }
-.book2-facts .contact-item-text a { color: var(--white); font-weight: 600; min-height: 44px; display: inline-flex; align-items: center; }
+/* Phone matches the other facts (same size, weight and color as "Within 24 hours"); Josh 2026-12-02 */
+.book2-facts .contact-item-text a { font-family: inherit; font-size: 0.9rem; font-weight: 400; letter-spacing: normal; text-transform: none; color: var(--white-70); text-decoration: none; min-height: 44px; display: inline-flex; align-items: center; transition: color .2s; }
+.book2-facts .contact-item-text a:hover { color: var(--white); text-decoration: underline; text-underline-offset: 3px; }
 
 @media (min-width: 900px) {
   .book2 { padding: 132px 0 96px; }
