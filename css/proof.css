@@ -1,0 +1,12 @@
+/* Small "proof at the decision point" block: Google rating + one short review, next to a booking CTA
+   (homepage closing CTA + contact page). Dark backgrounds only. Josh 2026-12-03, NN/g social-proof placement. */
+.proof { display: grid; gap: 0.7rem; max-width: 30rem; margin: 1.6rem auto 0; padding: 1rem 1.1rem; background: rgba(255,255,255,0.06); border-left: 3px solid #2E9BFF; text-align: left; }
+.proof-top { display: flex; align-items: center; gap: 0.55rem; font: 600 0.84rem/1.2 'Inter', sans-serif; color: rgba(255,255,255,0.78); text-decoration: none; }
+.proof-top:hover b, .proof-top:focus-visible b { text-decoration: underline; text-underline-offset: 3px; }
+.proof-top b { font: 900 1.15rem/1 'Montserrat', sans-serif; color: #fff; letter-spacing: -0.02em; }
+.proof-top svg.pg { width: 18px; height: 18px; flex: none; }
+.proof-stars { display: inline-flex; gap: 1px; }
+.proof-stars svg { width: 13px; height: 13px; fill: #F5B400; }
+.proof q { display: block; quotes: "\201C" "\201D"; color: #fff; font: 500 0.95rem/1.5 'Inter', sans-serif; }
+.proof small { display: block; margin-top: 0.25rem; color: rgba(255,255,255,0.62); font-size: 0.78rem; }
+.book2-intro .proof { margin: 1.3rem 0 0; }
