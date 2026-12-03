@@ -3,6 +3,11 @@
 
 .show-d, .how-track, .faq-help { display: none; }
 
+/* Sites we've built: its own white section so it doesn't run into the services list */
+.s-white { --bg: #FFFFFF; --tone: var(--paper); --tone-2: #E9E6DD; }
+.sites-sec .sites { margin-top: 0; }
+.sites-lede { color: var(--muted); font-size: 1rem; line-height: 1.6; margin: 0.8rem 0 1.6rem; max-width: 46ch; }
+
 @media (min-width: 1024px) {
   /* Browser bar used by the featured-site showcase */
   .hs-chrome { display: flex; align-items: center; gap: 7px; padding: 11px 14px; background: #1d1d1d; }
@@ -10,17 +15,19 @@
   .hs-url { margin-left: 10px; font: 500 0.76rem 'Inter', sans-serif; color: rgba(255,255,255,.5); }
 
   /* ---------- What we do: a big featured site instead of six small tiles ---------- */
-  .sites { margin-top: 4.5rem; }
-  .sites h3 { font-family: 'Montserrat', sans-serif; font-weight: 900; font-size: 1.9rem; letter-spacing: -0.03em; margin: 0 0 2rem; }
+  .sites-lede { font-size: 1.12rem; margin-bottom: 3.2rem; }
   .sites .sites-row { display: none; }
   .show-d { display: block; }
   .sd-stage { display: grid; grid-template-columns: 1.65fr 1fr; gap: 5.5rem; align-items: center; }
   .sd-shot { position: relative; padding-right: 4%; }
   .sd-browser { margin: 0; background: #0A0A0A; box-shadow: 0 30px 70px rgba(10,10,10,.22); }
   .sd-browser .hs-chrome { background: #1b1b1b; }
-  .sd-img { display: block; width: 100%; height: auto; aspect-ratio: 1440 / 900; object-fit: cover; object-position: top; }
+  /* Screens show a full-page capture that slowly scrolls (home-d.js moves the image) */
+  .sd-screen { position: relative; aspect-ratio: 1440 / 900; overflow: hidden; background: #fff; }
+  .sd-img { display: block; width: 100%; height: auto; will-change: transform; }
   .sd-phone { position: absolute; right: -2.4rem; bottom: -2.6rem; width: 22%; margin: 0; padding: 6px; background: #0A0A0A; border-radius: 24px; box-shadow: 0 24px 50px rgba(10,10,10,.35); }
-  .sd-mimg { display: block; width: 100%; height: auto; aspect-ratio: 390 / 844; object-fit: cover; object-position: top; border-radius: 18px; }
+  .sd-mscreen { position: relative; aspect-ratio: 390 / 844; overflow: hidden; border-radius: 18px; background: #fff; }
+  .sd-mimg { display: block; width: 100%; height: auto; will-change: transform; }
   .sd-count { margin: 0 0 1rem; font-size: 0.9rem; color: var(--muted); font-variant-numeric: tabular-nums; }
   .sd-name { font-family: 'Montserrat', sans-serif; font-weight: 900; font-size: clamp(1.9rem, 2.6vw, 2.5rem); letter-spacing: -0.035em; line-height: 1.04; margin: 0 0 0.6rem; }
   .sd-where { color: var(--a); font-weight: 700; margin: 0 0 1.1rem; }
@@ -34,31 +41,21 @@
   .sd-t:hover img, .sd-t.on img { opacity: 1; }
   .sd-t.on span { color: var(--a); }
   .sd-bar { position: absolute; left: 0; bottom: 0; height: 3px; width: 100%; background: var(--a); transform: scaleX(0); transform-origin: left; }
-  .sd-t.on .sd-bar { transform: scaleX(1); }
-  .show-d.auto .sd-t.on .sd-bar { animation: sdbar var(--sd-ms, 6500ms) linear forwards; }
-  .show-d.paused .sd-t.on .sd-bar { animation-play-state: paused; }
-  @keyframes sdbar { from { transform: scaleX(0); } to { transform: scaleX(1); } }
-  .sd-swap .sd-img { animation: sdin .7s cubic-bezier(.2,.8,.2,1); }
+  .sd-swap .sd-screen { animation: sdin .6s ease; }
   .sd-swap .sd-phone { animation: sdphone .8s cubic-bezier(.2,.8,.2,1); }
   .sd-swap .sd-info > * { animation: sdtext .6s cubic-bezier(.2,.8,.2,1) both; }
   .sd-swap .sd-info > :nth-child(2) { animation-delay: 60ms; } .sd-swap .sd-info > :nth-child(3) { animation-delay: 110ms; }
   .sd-swap .sd-info > :nth-child(4) { animation-delay: 160ms; } .sd-swap .sd-info > :nth-child(5) { animation-delay: 210ms; }
-  @keyframes sdin { from { opacity: .2; transform: scale(1.025); } to { opacity: 1; transform: none; } }
+  @keyframes sdin { from { opacity: .25; } to { opacity: 1; } }
   @keyframes sdphone { from { opacity: 0; transform: translateY(40px); } to { opacity: 1; transform: none; } }
   @keyframes sdtext { from { opacity: 0; transform: translateY(14px); } to { opacity: 1; transform: none; } }
 
-  /* ---------- How it works: the section holds still while 1 -> 2 -> 3 draw in ---------- */
-  .how-track { display: block; position: relative; height: 4px; margin: 3.4rem 0 0; background: rgba(255,255,255,.1); }
-  .how-track i { position: absolute; inset: 0 auto 0 0; width: calc(var(--p, 1) * 100%); background: var(--accent); }
-  .how-sec .how { position: relative; margin-top: 2.6rem; }
-  .how-sec .how li { position: relative; grid-template-columns: 4.6rem 1fr; }
-  .how-sec .how li::after { content: ""; position: absolute; left: 0; top: calc(-2.6rem - 10px); width: 16px; height: 16px; background: var(--accent); clip-path: polygon(0 0, 70% 0, 100% 30%, 100% 100%, 30% 100%, 0 70%); transition: background .35s, transform .35s cubic-bezier(.2,.8,.2,1); }
-  .how-sec .how li::before { font-size: 5.4rem; transition: color .45s, transform .45s cubic-bezier(.2,.8,.2,1); }
-  .how-sec .how b { font-size: 1.75rem; }
-  .how-sec .how span { font-size: 1.12rem; max-width: 28ch; }
-  .how-sec .how li > * { transition: opacity .45s, transform .45s cubic-bezier(.2,.8,.2,1); }
-  .how-sec .how-btn { transition: opacity .5s, transform .5s cubic-bezier(.2,.8,.2,1); }
-  .how-sec .w2 { width: min(1200px, calc(100% - 56px)); }
+  /* ---------- How it works: a line draws 1 -> 2 -> 3 once as the section comes into view ---------- */
+  .how-track { display: block; position: relative; height: 4px; margin: 3rem 0 0; background: rgba(255,255,255,.1); }
+  .how-track i { position: absolute; inset: 0 auto 0 0; width: 100%; background: var(--accent); }
+  .how-sec .how { position: relative; margin-top: 2.4rem; }
+  .how-sec .how li { position: relative; }
+  .how-sec .how li::after { content: ""; position: absolute; left: 0; top: calc(-2.4rem - 10px); width: 16px; height: 16px; background: var(--accent); clip-path: polygon(0 0, 70% 0, 100% 30%, 100% 100%, 30% 100%, 0 70%); }
 
   /* ---------- FAQ: question list beside the heading, not a narrow column ---------- */
   .faq-grid { display: grid; grid-template-columns: 0.8fr 1.5fr; gap: 5rem; align-items: start; }
@@ -68,22 +65,20 @@
   .faq-grid .faq3 { margin: 0; max-width: none; }
 }
 
-/* Sticky needs the page itself to scroll: 'hidden' on html/body makes body a scroll container and breaks it.
-   'clip' cuts sideways overflow the same way without that. (Browsers without clip don't get the pin; see home-d.js.) */
-@supports (overflow: clip) {
-  @media (min-width: 1024px) { html, body { overflow-x: clip; } }
-}
-
-/* Pinned steps only when motion is welcome: three screens of scroll, the steps hold still while they draw. */
+/* Motion only when welcome. */
 @media (min-width: 1024px) and (prefers-reduced-motion: no-preference) {
-  .how-sec.pin { height: 250vh; padding: 0; }
-  .how-sec.pin .how-pin { position: sticky; top: 0; height: 100vh; display: flex; align-items: center; }
-  .how-sec.pin .how-pin > .w2 { width: min(1200px, calc(100% - 56px)); }
-  .how-sec.pin .how li:not(.lit) > * { opacity: .28; transform: translateY(10px); }
-  .how-sec.pin .how li:not(.lit)::before { color: rgba(255,255,255,.16); }
-  .how-sec.pin .how li:not(.lit)::after { background: rgba(255,255,255,.18); transform: scale(.8); }
-  .how-sec.pin .how li.lit::before { transform: translateY(-4px); }
-  .how-sec.pin:not(.done) .how-btn { opacity: 0; transform: translateY(14px); pointer-events: none; }
+
+
+  /* How it works plays once: line draws left to right, each step rises as the line reaches it, then the button. */
+  .how-sec.anim .how-track i { transform: scaleX(0); transform-origin: left; transition: transform 1.5s cubic-bezier(.45,.05,.25,1) .15s; }
+  .how-sec.anim .how li > *, .how-sec.anim .how li::before { opacity: 0; transform: translateY(18px); transition: opacity .6s cubic-bezier(.2,.8,.2,1), transform .6s cubic-bezier(.2,.8,.2,1); }
+  .how-sec.anim .how li::after { transform: scale(0); transition: transform .35s cubic-bezier(.2,1.6,.4,1); }
+  .how-sec.anim .how-btn { opacity: 0; transform: translateY(14px); transition: opacity .6s, transform .6s cubic-bezier(.2,.8,.2,1); transition-delay: 1.7s; }
+  .how-sec.anim .how li:nth-child(1) > *, .how-sec.anim .how li:nth-child(1)::before, .how-sec.anim .how li:nth-child(1)::after { transition-delay: .2s; }
+  .how-sec.anim .how li:nth-child(2) > *, .how-sec.anim .how li:nth-child(2)::before, .how-sec.anim .how li:nth-child(2)::after { transition-delay: .75s; }
+  .how-sec.anim .how li:nth-child(3) > *, .how-sec.anim .how li:nth-child(3)::before, .how-sec.anim .how li:nth-child(3)::after { transition-delay: 1.3s; }
+  .how-sec.anim.play .how-track i, .how-sec.anim.play .how li::after { transform: none; }
+  .how-sec.anim.play .how li > *, .how-sec.anim.play .how li::before, .how-sec.anim.play .how-btn { opacity: 1; transform: none; }
 
   /* Entrances on desktop: headings and blocks rise once as they come into view. */
   .d-rv { opacity: 0; transform: translateY(34px); transition: opacity .8s cubic-bezier(.2,.8,.2,1), transform .8s cubic-bezier(.2,.8,.2,1); transition-delay: var(--d, 0ms); }
