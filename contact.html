@@ -37,10 +37,13 @@
     "description": "Book a free 30-minute strategy call with Field Force Media. Home service business owners get a clear picture of what to prioritize to grow revenue.",
     "mainEntity": {
       "@type": "ProfessionalService",
+      "@id": "https://fieldforcemedia.com/#organization",
       "name": "Field Force Media",
       "url": "https://fieldforcemedia.com",
+      "telephone": "+1-385-543-3158",
       "contactPoint": {
         "@type": "ContactPoint",
+        "telephone": "+1-385-543-3158",
         "contactType": "sales",
         "availableLanguage": "English",
         "areaServed": { "@type": "Country", "name": "United States" }
@@ -154,7 +157,9 @@
           if (new URLSearchParams(location.search).get('sent') === '1') {
             var sent = document.getElementById('form-sent');
             sent.hidden = false;
-            if (typeof gtag === 'function') gtag('event', 'generate_lead', { form: 'contact' });
+            if (typeof gtag === 'function') gtag('event', 'generate_lead', { form: 'contact', method: 'callback_form' });
+            /* Drop ?sent=1 so a refresh or back-button visit doesn't count the lead again. */
+            try { history.replaceState(null, '', location.pathname + location.hash); } catch (e) {}
             window.addEventListener('load', function () {
               sent.scrollIntoView({ block: 'center', behavior: 'instant' });
             });
