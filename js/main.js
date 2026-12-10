@@ -260,3 +260,28 @@ toggle?.addEventListener('click', () => {
     gtag('event', name, { link_url: h, page_location: location.href });
   });
 })();
+
+/* Conversion tracking (2026-12-09):
+   - book_call_click: any tap on a link to the booking page (header, hero, sticky bar, footer).
+   - GoHighLevel calendar: the booking widget posts ["msgsndr-booking-complete", {...}] to this page
+     when someone books (seen in the widget's own code). Count it as a lead once per page view. */
+(function () {
+  document.addEventListener('click', function (e) {
+    var a = e.target.closest && e.target.closest('a[href]');
+    if (!a || typeof gtag !== 'function') return;
+    var h = a.getAttribute('href') || '';
+    if (!/(^|\/)contact(\.html)?([?#].*)?$/.test(h)) return;
+    var where = a.classList.contains('sticky-cta') ? 'sticky_bar' : a.closest('nav, .nav, .mobile-menu') ? 'nav' : a.closest('header, .hero3, .hero') ? 'hero' : a.closest('footer') ? 'footer' : 'page';
+    gtag('event', 'book_call_click', { cta_location: where, link_text: (a.textContent || '').trim().slice(0, 60), page_location: location.href });
+  });
+  var booked = false;
+  window.addEventListener('message', function (e) {
+    if (booked || !/leadconnectorhq\.com|msgsndr\.com|gohighlevel\.com/.test(e.origin || '')) return;
+    var d = e.data;
+    if (!(Array.isArray(d) && d[0] === 'msgsndr-booking-complete')) return;
+    booked = true;
+    if (typeof gtag !== 'function') return;
+    gtag('event', 'generate_lead', { form: 'calendar', method: 'calendar_booking' });
+    gtag('event', 'calendar_booking', { page_location: location.href });
+  });
+})();

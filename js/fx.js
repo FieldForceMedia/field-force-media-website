@@ -44,10 +44,8 @@
     window.addEventListener('pageshow', function () { btn.disabled = false; btn.textContent = label; });
   });
 
-  /* ---- Lead event for Google Analytics when the form comes back with ?sent=1 ---- */
-  if (/[?&]sent=1\b/.test(location.search) && typeof gtag === 'function') {
-    gtag('event', 'generate_lead', { form: 'contact' });
-  }
+  /* ---- Lead event for ?sent=1 lives in contact.html only (2026-12-09: this second copy
+     double-counted every form lead in GA4). ---- */
 
   /* ---- Sticky "Book a call" bar on phones, after the first screen. Not on the contact page. ---- */
   if (!/contact(\.html)?$/.test(location.pathname)) {
