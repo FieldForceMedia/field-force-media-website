@@ -49,11 +49,21 @@
 
   /* ---- Sticky "Book a call" bar on phones, after the first screen. Not on the contact page. ---- */
   if (!/contact(\.html)?$/.test(location.pathname)) {
-    var sticky = document.createElement('a');
-    sticky.className = 'sticky-cta';
-    /* A page can point the bar somewhere else (the ads landing page scrolls to its own calendar). */
-    sticky.href = document.body.dataset.stickyHref || '/contact.html';
-    sticky.textContent = document.body.dataset.stickyText || 'Book a free strategy call';
+    var sticky;
+    if (document.body.dataset.stickyHref) {
+      /* A page can point the bar somewhere else (the ads landing page scrolls to its own calendar). */
+      sticky = document.createElement('a');
+      sticky.className = 'sticky-cta';
+      sticky.href = document.body.dataset.stickyHref;
+      sticky.textContent = document.body.dataset.stickyText || 'Book a free strategy call';
+    } else {
+      /* Two ways in: call/text right now, or book a time (2026-12-09, needs approval). */
+      sticky = document.createElement('div');
+      sticky.className = 'sticky-cta sticky-split';
+      sticky.innerHTML = '<a class="sticky-call" href="tel:+13855433158" aria-label="Call or text Field Force Media at (385) 543-3158">'
+        + '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07A19.5 19.5 0 013.42 9a19.79 19.79 0 01-3.07-8.67A2 2 0 012.32 2h3a2 2 0 012 1.72c.127.96.361 1.903.7 2.81a2 2 0 01-.45 2.11L6.91 9.91a16 16 0 006 6l1.27-1.27a2 2 0 012.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0122 16.92z"/></svg>Call or text</a>'
+        + '<a class="sticky-book" href="/contact.html">Book a free call</a>';
+    }
     document.body.appendChild(sticky);
     document.body.classList.add('has-sticky');
     var showSticky = function () { sticky.classList.toggle('on', window.scrollY > window.innerHeight * 0.8); };

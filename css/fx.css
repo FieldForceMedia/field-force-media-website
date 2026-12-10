@@ -44,6 +44,11 @@ body:has(> .cookie-bar) chat-widget { display: none; }
     translate: 0 100%; transition: translate .25s ease;
   }
   .sticky-cta.on { translate: 0 0; }
+  /* Split bar: call/text on the left, book on the right. */
+  .sticky-split { padding: 0 0 calc(env(safe-area-inset-bottom) * .6); background: #0A0A0A; border-top: 1px solid rgba(255,255,255,.12); }
+  .sticky-split a { flex: 1 1 50%; display: flex; align-items: center; justify-content: center; gap: 8px; min-height: 56px; text-decoration: none; font: 700 0.95rem 'Montserrat', sans-serif; }
+  .sticky-split .sticky-call { color: #fff; }
+  .sticky-split .sticky-book { background: var(--gold); color: #0A0A0A; }
   /* Cookie bar sits above the sticky bar. */
   .has-sticky .cookie-bar { bottom: 64px; }
   .has-sticky .footer { padding-bottom: 72px; }
