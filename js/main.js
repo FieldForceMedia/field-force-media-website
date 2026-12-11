@@ -271,7 +271,7 @@ toggle?.addEventListener('click', () => {
     if (!a || typeof gtag !== 'function') return;
     var h = a.getAttribute('href') || '';
     if (!/(^|\/)contact(\.html)?([?#].*)?$/.test(h)) return;
-    var where = a.classList.contains('sticky-cta') ? 'sticky_bar' : a.closest('nav, .nav, .mobile-menu') ? 'nav' : a.closest('header, .hero3, .hero') ? 'hero' : a.closest('footer') ? 'footer' : 'page';
+    var where = a.closest('.sticky-cta') ? 'sticky_bar' : a.closest('nav, .nav, .mobile-menu') ? 'nav' : a.closest('header, .hero3, .hero') ? 'hero' : a.closest('footer') ? 'footer' : 'page';
     gtag('event', 'book_call_click', { cta_location: where, link_text: (a.textContent || '').trim().slice(0, 60), page_location: location.href });
   });
   var booked = false;
