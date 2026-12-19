@@ -122,11 +122,13 @@
               url("../img/hero-crew.jpg") 70% center / cover no-repeat; }
 /* Desktop: the F becomes an outline with the blue bar solid, so the crew shows through it */
 @media (min-width: 960px) {
-  .hero3 .hero2-mark { width: 230px; justify-self: end; align-self: start; margin-top: -1.5rem; }
+  .hero3 .hero2-mark { opacity: .3; }
 }
 @media (max-width: 959px) {
   .hero-photo { background:
-      linear-gradient(180deg, #0A0A0A 0%, #0A0A0A 38%, rgba(10,10,10,.55) 52%, rgba(10,10,10,.1) 75%, rgba(10,10,10,.55) 100%),
-      url("../img/hero-crew-m.jpg") 72% 100% / auto 62% no-repeat, #0A0A0A; }
-  .hero3 { padding-bottom: 12.5rem; }
+      linear-gradient(180deg, rgba(10,10,10,.82) 0%, rgba(10,10,10,.7) 45%, rgba(10,10,10,.2) 72%, rgba(10,10,10,.55) 100%),
+      url("../img/hero-crew-m.jpg") 70% 0% / auto 125% no-repeat, #0A0A0A; }
+  .hero3 { padding-bottom: 3.4rem; }
 }
+/* No blue diagonal lines on the photo hero */
+.hero3::before, .hero3::after { display: none; }
