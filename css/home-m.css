@@ -135,3 +135,15 @@
 }
 /* No blue diagonal lines on the photo hero */
 .hero3::before, .hero3::after { display: none; }
+
+/* Layered scroll (Josh 2026-12-19): the hero photo stays still while the page scrolls over it.
+   The photo layer is fixed to the screen and clipped to the hero, so it works on iPhone too
+   (background-attachment: fixed does not). */
+.hero3 { clip-path: inset(0); }
+.hero-photo { position: fixed; inset: 0; height: 100vh; height: 100lvh; }
+@media (max-width: 959px) {
+  .hero-photo { background:
+      linear-gradient(180deg, rgba(10,10,10,.82) 0%, rgba(10,10,10,.7) 28%, rgba(10,10,10,.2) 46%, rgba(10,10,10,.6) 62%, #0A0A0A 75%),
+      url("../img/hero-crew-m.jpg") 70% 0% / auto 72% no-repeat, #0A0A0A; }
+}
+
