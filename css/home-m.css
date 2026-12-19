@@ -104,3 +104,17 @@
 @media (min-width: 960px) { .tracker-grid { gap: 3.5rem; } }
 @media (max-width: 560px) { .tracker { padding: 1.9rem 0 1.7rem; } .tracker-num { font-size: 2rem; } .tracker-side b { font-size: 1.1rem; } .tracker-side span { font-size: 0.7rem; } }
 
+
+/* Phones: shorter live-numbers band, sitting a little lower so it doesn't crowd the hero button (Josh 2026-12-19) */
+@media (max-width: 560px) {
+  .tracker { margin-top: -0.5rem; padding: 1.35rem 0 1.25rem; clip-path: polygon(0 12px, 100% 0, 100% calc(100% - 12px), 0 100%); }
+  .tracker-grid { gap: 1rem; }
+  .tracker-num { font-size: 1.8rem; }
+  .tracker-main small { font-size: 0.82rem; margin-top: 0.2rem; }
+  .tracker-side b { font-size: 1.05rem; }
+}
+
+/* Ghosted line drawing of a row of homes along the bottom of the hero (Josh 2026-12-19). Decorative only. */
+.hero3 { position: relative; }
+.hero-ghost { position: absolute; left: 0; right: 0; bottom: 0; height: 46%; background: url("../img/hero-homes.svg") center bottom / cover no-repeat; opacity: 0.16; pointer-events: none; z-index: -1; -webkit-mask-image: linear-gradient(to top, #000 35%, transparent); mask-image: linear-gradient(to top, #000 35%, transparent); }
+@media (max-width: 760px) { .hero-ghost { height: 34%; opacity: 0.14; } }
