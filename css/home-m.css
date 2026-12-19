@@ -123,7 +123,7 @@
 /* Desktop: the F becomes an outline with the blue bar solid, so the crew shows through it */
 @media (min-width: 960px) {
   .hero3 .hero2-mark { opacity: .45; }
-  .hero3 h1 { font-size: clamp(3.4rem, 6.2vw, 5.9rem); max-width: 14ch; }
+  .hero3 h1 { font-size: clamp(3.2rem, 5.4vw, 5rem); max-width: 14ch; }
   .hero3 .hero2-grid { grid-template-columns: 1.35fr 0.65fr; }
   .hero-photo { background: linear-gradient(90deg, rgba(10,10,10,.78) 0%, rgba(10,10,10,.42) 40%, rgba(10,10,10,.05) 72%), linear-gradient(0deg, rgba(10,10,10,.6) 0%, rgba(10,10,10,0) 30%), url("../img/hero-crew.jpg") 70% center / cover no-repeat; }
 }
