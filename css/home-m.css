@@ -113,3 +113,20 @@
   .tracker-main small { font-size: 0.82rem; margin-top: 0.2rem; }
   .tracker-side b { font-size: 1.05rem; }
 }
+
+/* Hero photo: a crew unloading at a Utah home at dusk (Josh 2026-12-19). Darkened on the text side. */
+.hero3 { position: relative; }
+.hero-photo { position: absolute; inset: 0; z-index: -2; pointer-events: none;
+  background: linear-gradient(90deg, rgba(10,10,10,.9) 0%, rgba(10,10,10,.55) 40%, rgba(10,10,10,.05) 72%),
+              linear-gradient(0deg, rgba(10,10,10,.6) 0%, rgba(10,10,10,0) 30%),
+              url("../img/hero-crew.jpg") 70% center / cover no-repeat; }
+/* Desktop: the F becomes an outline with the blue bar solid, so the crew shows through it */
+@media (min-width: 960px) {
+  .hero3 .hero2-mark { width: 230px; justify-self: end; align-self: start; margin-top: -1.5rem; }
+}
+@media (max-width: 959px) {
+  .hero-photo { background:
+      linear-gradient(180deg, #0A0A0A 0%, #0A0A0A 38%, rgba(10,10,10,.55) 52%, rgba(10,10,10,.1) 75%, rgba(10,10,10,.55) 100%),
+      url("../img/hero-crew-m.jpg") 72% 100% / auto 62% no-repeat, #0A0A0A; }
+  .hero3 { padding-bottom: 12.5rem; }
+}
