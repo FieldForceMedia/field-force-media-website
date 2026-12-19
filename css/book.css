@@ -42,12 +42,20 @@
 .book2-or::before, .book2-or::after { content: ""; flex: 1; height: 1px; background: rgba(255,255,255,0.14); }
 @media (min-width: 900px) { .book2-cal { margin: 0 -40px 8px; } }
 
-/* Free look, its own section below the booking area (Josh 2026-12-19: not one huge form) */
-.flook { padding: 0 0 64px; }
-.flook-inner { display: grid; gap: 18px; border-top: 1px solid rgba(255,255,255,0.14); padding-top: 48px; }
-.flook-copy .book2-sub { max-width: 46ch; }
-@media (min-width: 900px) {
-  .flook { padding-bottom: 110px; }
-  .flook-inner { grid-template-columns: 0.9fr 1.1fr; gap: 72px; align-items: start; padding-top: 72px; }
-  .flook-copy { padding-top: 8px; }
-}
+/* Free look: a small banner under the booking area; tap opens the short form (Josh 2026-12-19) */
+.flook { padding: 0 0 56px; }
+.flook-bar { border: 1px solid rgba(255,255,255,0.14); border-left: 3px solid var(--gold); background: rgba(255,255,255,0.03); }
+.flook-bar summary { list-style: none; cursor: pointer; display: flex; flex-wrap: wrap; align-items: center; gap: 10px 18px; padding: 14px 16px; }
+.flook-bar summary::-webkit-details-marker { display: none; }
+.flook-bar summary:focus-visible { outline: 2px solid var(--gold); outline-offset: 2px; }
+.flook-txt { flex: 1 1 260px; color: var(--white-70); font-size: 0.9rem; line-height: 1.5; }
+.flook-txt strong { color: #fff; font-weight: 700; }
+.flook-cta { color: var(--gold); font-weight: 700; font-size: 0.88rem; text-decoration: underline; text-underline-offset: 3px; white-space: nowrap; }
+.flook-bar[open] .flook-cta { display: none; }
+.flook-body { padding: 0 16px 18px; max-width: 560px; }
+.flook-body .book2-sub { margin-top: 0; }
+@media (min-width: 340px) { .flook-body .form-row { grid-template-columns: 1fr 1fr; gap: 12px; } }
+@media (min-width: 900px) { .flook { padding-bottom: 96px; } .flook-bar summary { padding: 16px 22px; } .flook-body { padding: 0 22px 22px; } }
+/* Calendar now ends the booking card (call-back form removed): no empty strip under it */
+.book2-form > .book2-cal { margin-bottom: -24px; }
+@media (min-width: 900px) { .book2-form > .book2-cal { margin-bottom: -36px; } }

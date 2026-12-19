@@ -53,7 +53,7 @@
   </script>
   <link rel="stylesheet" href="css/styles.css" />
   <link rel="stylesheet" href="/css/fx.css" />
-  <link rel="stylesheet" href="css/book.css?v=3" />
+  <link rel="stylesheet" href="css/book.css?v=4" />
   <link rel="stylesheet" href="css/proof.css" />
 <script src="https://challenges.cloudflare.com/turnstile/v0/api.js" async defer></script>
 </head>
@@ -163,13 +163,12 @@
       </div>
     </aside>
   </div>
-  <section class="flook" id="free-look" aria-labelledby="flook-h">
-    <div class="container flook-inner">
-      <div class="flook-copy">
-        <h2 id="flook-h" class="book2-h">Not ready for a call?</h2>
-        <p class="book2-sub">Send your business name and town. We'll look at your Google profile and website and email you the 3 things we'd fix first, within 2 business days. Free, yours to keep, no call needed.</p>
-      </div>
-      <div class="contact-form book2-form flook-form">
+  <section class="flook" id="free-look" aria-label="Free look">
+    <div class="container">
+      <details class="flook-bar">
+        <summary><span class="flook-txt"><strong>Not ready for a call?</strong> Get a free look at your Google profile and website instead.</span><span class="flook-cta">Get the free look</span></summary>
+        <div class="flook-body">
+          <p class="book2-sub">We'll email you the 3 things we'd fix first, within 2 business days. Free, no call needed.</p>
           <form method="POST" action="https://ffm-forms.slate-dist.workers.dev">
             <input type="hidden" name="_site" value="field-force" />
             <input type="hidden" name="industry" value="FREE LOOK REQUEST: email the 3 fixes within 2 business days" />
@@ -195,7 +194,8 @@
             </div>
             <button type="submit" class="btn btn-gold btn-lg" style="width:100%;justify-content:center;">Send me the free look</button>
           </form>
-      </div>
+        </div>
+      </details>
     </div>
   </section>
 </main>
