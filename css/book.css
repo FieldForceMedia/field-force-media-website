@@ -41,3 +41,13 @@
 .book2-or { display: flex; align-items: center; gap: 12px; margin: 28px 0 4px; color: #fff; font: 800 1.05rem 'Montserrat', sans-serif; }
 .book2-or::before, .book2-or::after { content: ""; flex: 1; height: 1px; background: rgba(255,255,255,0.14); }
 @media (min-width: 900px) { .book2-cal { margin: 0 -40px 8px; } }
+
+/* Free look, its own section below the booking area (Josh 2026-12-19: not one huge form) */
+.flook { padding: 0 0 64px; }
+.flook-inner { display: grid; gap: 18px; border-top: 1px solid rgba(255,255,255,0.14); padding-top: 48px; }
+.flook-copy .book2-sub { max-width: 46ch; }
+@media (min-width: 900px) {
+  .flook { padding-bottom: 110px; }
+  .flook-inner { grid-template-columns: 0.9fr 1.1fr; gap: 72px; align-items: start; padding-top: 72px; }
+  .flook-copy { padding-top: 8px; }
+}
