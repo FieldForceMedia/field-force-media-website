@@ -322,7 +322,7 @@ def build(t):
     <h1>{h1}</h1>
     <p class="phero-sub">{t["lede"]}</p>
     <a href="contact.html" class="hb hb-gold">Book a free strategy call</a>
-    <p class="phero-fine">Free 30-minute call. Month-to-month, cancel with 15 days' notice.</p>
+    <p class="phero-fine">Free 30-minute call. Month-to-month, cancel with 15 days' notice.<br>Not ready for a call? <a href="contact.html#free-look">Get a free look at your Google profile</a>.</p>
   </div>
 </header>
 
