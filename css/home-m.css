@@ -113,8 +113,3 @@
   .tracker-main small { font-size: 0.82rem; margin-top: 0.2rem; }
   .tracker-side b { font-size: 1.05rem; }
 }
-
-/* Ghosted line drawing of a row of homes along the bottom of the hero (Josh 2026-12-19). Decorative only. */
-.hero3 { position: relative; }
-.hero-ghost { position: absolute; left: 0; right: 0; bottom: 0; height: 46%; background: url("../img/hero-homes.svg") center bottom / cover no-repeat; opacity: 0.16; pointer-events: none; z-index: -1; -webkit-mask-image: linear-gradient(to top, #000 35%, transparent); mask-image: linear-gradient(to top, #000 35%, transparent); }
-@media (max-width: 760px) { .hero-ghost { height: 34%; opacity: 0.14; } }
