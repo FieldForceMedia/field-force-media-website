@@ -59,3 +59,8 @@
 /* Calendar now ends the booking card (call-back form removed): no empty strip under it */
 .book2-form > .book2-cal { margin-bottom: -24px; }
 @media (min-width: 900px) { .book2-form > .book2-cal { margin-bottom: -36px; } }
+/* Desktop: "Get the free look" is a real button (Josh 2026-12-19); outlined so it doesn't compete with booking */
+@media (min-width: 900px) {
+  .flook-cta { display: inline-flex; align-items: center; font-family: 'Montserrat', sans-serif; font-weight: 700; font-size: 0.78rem; letter-spacing: 0.1em; text-transform: uppercase; text-decoration: none; color: var(--gold); border: 1px solid var(--gold); padding: 12px 22px; transition: background .2s, color .2s; }
+  .flook-bar summary:hover .flook-cta { background: var(--gold); color: var(--bg); }
+}
