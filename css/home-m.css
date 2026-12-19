@@ -122,7 +122,7 @@
               url("../img/hero-crew.jpg") 70% center / cover no-repeat; }
 /* Desktop: the F becomes an outline with the blue bar solid, so the crew shows through it */
 @media (min-width: 960px) {
-  .hero3 .hero2-mark { opacity: .3; }
+  .hero3 .hero2-mark { opacity: .45; }
 }
 @media (max-width: 959px) {
   .hero-photo { background:
