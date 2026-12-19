@@ -27,11 +27,6 @@
   .hero3 h1 { font-size: clamp(2.4rem, 10.4vw, 3.4rem); }
   .hero3-btn { width: 100%; }
 }
-/* Phones: no slogan line in the hero, just headline + button (Josh 12-19) */
-@media (max-width: 759px) {
-  .hero3 .hero2-sub { display: none; }
-  .hero3 h1 { margin-bottom: 1.8rem; }
-}
 
 /* Logos sit tight under the live numbers */
 .clients.lp-logos { padding: 2.4rem 0 0.5rem; }
