@@ -177,20 +177,20 @@
             <div class="form-row">
               <div class="form-group">
                 <label for="flFirstName">First name</label>
-                <input type="text" id="flFirstName" name="firstName" autocomplete="given-name" required />
+                <input type="text" id="flFirstName" name="firstName" autocomplete="given-name" required pattern=".*\S.*" title="Please fill this in" />
               </div>
               <div class="form-group">
                 <label for="flBusiness">Business name</label>
-                <input type="text" id="flBusiness" name="business" autocomplete="organization" required />
+                <input type="text" id="flBusiness" name="business" autocomplete="organization" required pattern=".*\S.*" title="Please fill this in" />
               </div>
             </div>
             <div class="form-group">
               <label for="flTown">Town (and website, if you have one)</label>
-              <input type="text" id="flTown" name="message" required />
+              <input type="text" id="flTown" name="message" required pattern=".*\S.*" title="Please fill this in" />
             </div>
             <div class="form-group">
               <label for="flEmail">Email</label>
-              <input type="email" id="flEmail" name="email" autocomplete="email" required />
+              <input type="email" id="flEmail" name="email" autocomplete="email" required pattern="[^@\s]+@[^@\s]+\.[^@\s]{2,}" title="Please enter a full email, like you@company.com" />
             </div>
             <button type="submit" class="btn btn-gold btn-lg" style="width:100%;justify-content:center;">Send me the free look</button>
           </form>
