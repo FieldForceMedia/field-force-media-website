@@ -48,7 +48,7 @@
      double-counted every form lead in GA4). ---- */
 
   /* ---- Sticky "Book a call" bar on phones, after the first screen. Not on the contact page. ---- */
-  if (!/contact(\.html)?$/.test(location.pathname)) {
+  if (!/(contact|free-look)(\.html)?$/.test(location.pathname)) {
     var sticky;
     if (document.body.dataset.stickyHref) {
       /* A page can point the bar somewhere else (the ads landing page scrolls to its own calendar). */

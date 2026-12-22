@@ -1,0 +1,67 @@
+/* Free look landing page (free-look.html). Phone first; uses the site tokens from styles.css. */
+.fl { padding: 120px 0 0; background: var(--bg); }
+.fl-grid { display: grid; gap: 36px; align-items: start; }
+
+.fl-intro h1 {
+  font-family: 'Montserrat', sans-serif; font-weight: 900; text-transform: none;
+  font-size: clamp(2rem, 8.4vw, 3.4rem); line-height: 1.04; letter-spacing: -0.035em;
+  margin: 0; max-width: 15ch;
+}
+.fl-intro h1 .gold { display: block; color: var(--gold); }
+.fl-lede { margin: 20px 0 0; max-width: 46ch; font-size: 1.02rem; line-height: 1.6; color: var(--white-70); }
+
+.fl-checks { list-style: none; margin: 28px 0 0; padding: 0; display: grid; gap: 16px; max-width: 52ch; }
+.fl-checks li {
+  position: relative; padding-left: 34px; font-size: 0.95rem; line-height: 1.55; color: var(--white-70);
+}
+.fl-checks li b { color: var(--white); font-weight: 600; }
+.fl-checks li::before {
+  content: ""; position: absolute; left: 0; top: 2px; width: 20px; height: 20px; border-radius: 50%;
+  background: var(--gold-faint) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'%3E%3Cpath d='M5.5 10.5l3 3 6-7' fill='none' stroke='%232E9BFF' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center/14px no-repeat;
+  border: 1px solid var(--gold-border);
+}
+
+.fl-card {
+  background: var(--bg-card); border: 1px solid var(--white-08); border-top: 3px solid var(--gold);
+  padding: 28px 22px 24px; scroll-margin-top: 90px;
+}
+.fl-card h2 {
+  font-family: 'Montserrat', sans-serif; font-weight: 800; text-transform: none; letter-spacing: -0.02em;
+  font-size: 1.45rem; margin: 0;
+}
+.fl-card-sub { margin: 8px 0 22px; font-size: 0.9rem; color: var(--white-70); }
+.fl-card .form-group { margin-bottom: 18px; }
+.fl-card .form-group input { font-size: 1rem; } /* 16px stops iPhone zooming into the field */
+.fl-submit { width: 100%; justify-content: center; }
+.fl-fine { margin: 12px 0 0; text-align: center; font-size: 0.8rem; color: #8A8A8A; }
+
+.fl-next { padding: 72px 0 88px; }
+.fl-next h2 {
+  font-family: 'Montserrat', sans-serif; font-weight: 800; text-transform: none; letter-spacing: -0.02em;
+  font-size: clamp(1.5rem, 5.6vw, 2rem); margin: 0 0 24px;
+}
+.fl-steps { list-style: none; counter-reset: s; margin: 0; padding: 0; display: grid; gap: 14px; max-width: 640px; }
+.fl-steps li {
+  counter-increment: s; position: relative; padding: 18px 18px 18px 62px;
+  background: var(--bg-2); border: 1px solid var(--white-08); font-size: 0.95rem; line-height: 1.55; color: var(--white-70);
+}
+.fl-steps li b { display: block; color: var(--white); font-weight: 600; margin-bottom: 2px; }
+.fl-steps li::before {
+  content: counter(s); position: absolute; left: 18px; top: 18px; width: 28px; height: 28px;
+  display: grid; place-items: center; font-family: 'Montserrat', sans-serif; font-weight: 800; font-size: 0.85rem;
+  color: var(--bg); background: var(--gold);
+}
+
+.fl-quote { margin: 40px 0 0; max-width: 640px; padding-left: 20px; border-left: 3px solid var(--gold); }
+.fl-quote blockquote { margin: 0; }
+.fl-quote p { margin: 0; font-family: 'Montserrat', sans-serif; font-weight: 700; font-size: 1.15rem; line-height: 1.45; color: var(--white); }
+.fl-quote figcaption { margin-top: 10px; font-size: 0.85rem; color: var(--white-70); }
+
+.fl-alt { margin: 36px 0 0; font-size: 0.92rem; color: var(--white-70); }
+.fl-alt a { color: var(--gold-light); text-decoration: underline; text-underline-offset: 3px; }
+
+@media (min-width: 900px) {
+  .fl { padding-top: 150px; }
+  .fl-grid { grid-template-columns: 1.1fr 0.9fr; gap: 64px; }
+  .fl-card { padding: 34px 32px 28px; position: sticky; top: 110px; }
+}
