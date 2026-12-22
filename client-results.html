@@ -395,7 +395,7 @@
           '<div>' +
             '<div class="cr-name">' + esc(row.Client) + '</div>' +
             (metaBits ? '<div class="cr-meta">' + metaBits + '</div>' : '') +
-            (row.Status ? '<div class="' + statusClass(row.Status) + '">' + esc(row.Status) + '</div>' : '') +
+            /* Status (active/past) stays internal: not shown publicly (Josh 12-21) */
           '</div>' +
           '<div>' +
             '<div class="cr-flabel">Field Force Scope</div>' +
