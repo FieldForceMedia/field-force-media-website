@@ -17,8 +17,6 @@
   stage.setAttribute('aria-live', 'off');
 
   cards.forEach(function (c, i) {
-    c.setAttribute('role', 'group');
-    c.setAttribute('aria-roledescription', 'review');
     c.setAttribute('aria-label', (i + 1) + ' of ' + n);
     var d = document.createElement('button');
     d.type = 'button';
@@ -65,6 +63,7 @@
       var p = pos(j);
       if (p) c.classList.add(p);
       c.setAttribute('aria-hidden', j === cur ? 'false' : 'true');
+      c.inert = j !== cur;
     });
     dotEls.forEach(function (d, j) { d.setAttribute('aria-current', j === cur ? 'true' : 'false'); });
   }

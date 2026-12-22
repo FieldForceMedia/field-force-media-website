@@ -1027,7 +1027,7 @@ h1, h2, h3, h4 {
 }
 .footer-bottom span {
   font-size: 0.75rem;
-  color: var(--white-20);
+  color: #8A8A8A;
   letter-spacing: 0.04em;
 }
 .footer-bottom .gold-text { color: var(--gold); }
