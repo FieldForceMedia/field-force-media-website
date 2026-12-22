@@ -63,7 +63,7 @@ SITE_SHOTS = {
 
 def site_shot(key):
     name, url = SITE_SHOTS[key]
-    inner = f'<img src="images/work/{key}-t.jpg" alt="" loading="lazy" decoding="async" width="400" height="250"><span>{name}</span>'
+    inner = f'<img src="images/work/{key}-t.jpg" alt="{name} website on a laptop and phone" loading="lazy" decoding="async" width="400" height="250"><span>{name}</span>'
     return f'<li><a href="{url}" target="_blank" rel="noopener">{inner}</a></li>' if url else f"<li><div>{inner}</div></li>"
 
 
@@ -98,6 +98,62 @@ COMMON_FAQS = [
 ]
 
 
+WINDOW_FAQS = [
+    ("Do Facebook ads work for window cleaning?",
+     "Yes, for homeowners. Window cleaning is something people don't search for until they notice it, and a good before and after reminds them. Facebook and Instagram ads work best with a clear package and price. Storefront and commercial work comes more from Google and from walking in the door."),
+    ("Should I run ads in the winter?",
+     "It depends where you are. In most of the country searches are lowest in December and climb from late January. We usually spend the slow months on your Google profile and website, then start ads a few weeks before your busy season."),
+    ("What offer should I run?",
+     "A fixed package with a real price (for example, a set number of exterior windows), or a first clean that leads into a quarterly plan. We pick it with you based on your prices and how far your crew wants to drive."),
+    ("Can you get me commercial or storefront accounts?",
+     "Ads are best for homeowners. For storefronts we set up your Google profile and site to win \"commercial window cleaning\" searches in your town, and we can design door hangers and leave-behinds for your crew to drop off."),
+]
+
+
+def _rows(items):
+    return "\n".join(f'      <li><div class="row"><b>{b}</b><span>{s}</span></div></li>' for b, s in items)
+
+
+ADS_ROWS = _rows([
+    ("A fixed small package, not a percent off.", "\"10 exterior windows for $97\" has run for 16 months. The homeowner knows exactly what they get, and the owner knows exactly what it costs to do."),
+    ("A local reason to clean.", "Salt air on the coast, hard water spots in the desert, pollen in spring. Naming what's on the glass in your town beats \"sparkling clean windows\"."),
+    ("The owner on camera.", "\"Everyone always asks how much it costs...\" followed by real prices. Homeowners book the person they've already seen."),
+    ("A plan after the first clean.", "Quarterly and twice-a-year plans turn a one-time job into a route. The first ad pays for the customer; the plan pays you."),
+])
+GBP_ROWS = _rows([
+    ("Your Google profile, filled in completely.", "Services, service areas, photos of real jobs, and a steady flow of new reviews. The map pack takes most of the \"near me\" clicks before anyone sees a website."),
+    ("A page for every town you work in.", "Someone in Summerlin searches \"Summerlin window cleaning\", not \"Las Vegas\". Each town page tells Google you work there."),
+    ("A site that's fast on a phone.", "It loads quickly and asks for one thing: a quote."),
+])
+
+WINDOW_SECTIONS = f"""
+<!-- WHAT'S WORKING IN ADS -->
+<section class="h2s s-dark hsec" aria-labelledby="ads-h">
+  <div class="w2">
+    <h2 class="lp-h" id="ads-h">What's working in window cleaning ads right now.</h2>
+    <p class="lp-lede">We read the window cleaning ads that have run the longest on Facebook and Instagram. An ad that runs for a year is an ad that keeps paying for itself. Here's what they have in common.</p>
+    <ul class="do-list wide">
+{ADS_ROWS}
+    </ul>
+    <p class="do-trades plain">We build your ads around these, with your prices and your town, and we tell you which one is winning every month.</p>
+  </div>
+</section>
+
+<!-- GOOGLE -->
+<section class="h2s s-light hsec" aria-labelledby="gbp-h">
+  <div class="w2">
+    <h2 class="lp-h" id="gbp-h">Getting found on Google for "window cleaning near me".</h2>
+    <p class="lp-lede">Ads fill the calendar this month. Google fills it every month. For window cleaning that means three things.</p>
+    <ul class="do-list wide three">
+{GBP_ROWS}
+    </ul>
+    <p class="do-trades plain">Pacific Breeze Window Cleaning, a site we built and run, shows up 3rd to 4th on Google for "window cleaning honolulu" and "window cleaning oahu" (Google Search Console, December 2026).</p>
+    <p class="do-trades plain">And timing matters. Window cleaning searches bottom out in December and peak in April and May (Google Trends, last 5 years). Winter is when we fix your profile and pages, so you're already showing up when spring searches start.</p>
+  </div>
+</section>
+"""
+
+
 TRADES = [
     {
         "slug": "window-cleaning-marketing",
@@ -105,7 +161,7 @@ TRADES = [
         "plural": "window cleaning companies",
         "short": "window cleaning",
         "title": "Window Cleaning Marketing Agency | PPC, Meta Ads &amp; Websites",
-        "desc": "Marketing for window cleaning companies: Meta ads, websites and branding. NEO Window Cleaning saw a 10.7x return on ad spend. Book a free strategy call.",
+        "desc": "Window cleaning marketing: websites, Google and Meta ads and branding. NEO Window Cleaning saw a 10.7x return on ad spend. Book a free strategy call.",
         "h1": "Marketing for<br><span class=\"gold\">Window Cleaning Companies.</span>",
         "lede": "Meta ads, websites and branding for window cleaning businesses, from a home service marketing agency that has run ads and built sites for window crews in California, Nevada, Colorado and Hawaii.",
         "cases_sub": "Numbers from the client's own Meta ad account or their books, with the time frame it took.",
@@ -119,7 +175,11 @@ TRADES = [
         ],
         "extra_proof": "Hear it from the owners of NEO Window Cleaning and Pacific Breeze Window Cleaning in their own words on our <a href=\"results.html\">results page</a>.",
         "sites_h2": "Window cleaning sites we've built.",
-        "sites": ["slate", "pacific", "hydro"],
+        "sites": ["slate", "pacific"],
+        "heading_trade": "Window cleaning",
+        "free_look": True,
+        "extra_faqs": WINDOW_FAQS,
+        "extra_sections": WINDOW_SECTIONS,
         "cpl_faq": None,
         "services": [
             ("Meta Ads", "Facebook and Instagram campaigns that put your crew in front of homeowners in your service area, with offers and creative built for window cleaning."),
@@ -135,7 +195,7 @@ TRADES = [
         "plural": "pest control companies",
         "short": "pest control",
         "title": "Pest Control Facebook &amp; Meta Ads Agency | Field Force Media",
-        "desc": "Marketing for pest control companies: Meta ads and websites. Valley Pest Control signed $19K+ in contracts in 9 weeks from our Meta ads. Free strategy call.",
+        "desc": "Websites, Google and Meta ads for pest control companies. Valley Pest Control signed $19K+ in contracts in 9 weeks from our ads. Free strategy call.",
         "h1": "Marketing for<br><span class=\"gold\">Pest Control Companies.</span>",
         "lede": "Meta ads, websites and landing pages for pest control businesses, from a home service marketing agency that has run campaigns for pest control companies in California.",
         "cases_sub": "Numbers from the client's own Meta ad account, with the time frame it took.",
@@ -171,7 +231,7 @@ TRADES = [
         "plural": "lawn care and landscaping companies",
         "short": "lawn care",
         "title": "Lawn Care Marketing Agency | Meta Ads &amp; Websites for Lawn Companies",
-        "desc": "Marketing for lawn care and landscaping companies: Meta ads, websites, branding and direct mail. Island Scape North Shore grew 17.5x in 14 months.",
+        "desc": "Marketing for lawn care and landscaping companies: websites, Google and Meta ads, branding and direct mail. Island Scape North Shore grew 17.5x in 14 months.",
         "h1": "Marketing for Lawn Care<br><span class=\"gold\">&amp; Landscaping Companies.</span>",
         "lede": "Meta ads, websites, branding and direct mail for lawn care and landscaping businesses. Field Force grew out of a lawn care company, so we know the seasons, the routes and the margins.",
         "cases_sub": "The starting point, the system we built, and the numbers that followed.",
@@ -200,8 +260,8 @@ TRADES = [
         "trade": "Permanent Lighting",
         "plural": "permanent lighting companies",
         "short": "permanent lighting",
-        "title": "Permanent Lighting Marketing: Meta Ads | Field Force Media",
-        "desc": "Meta ads and landing pages for permanent lighting companies. bluEmber Lighting got 1,516 leads at $35.06 each in 8 weeks. Book a free strategy call.",
+        "title": "Permanent Lighting Marketing: Ads &amp; Websites | Field Force Media",
+        "desc": "Websites, Google and Meta ads for permanent lighting companies. bluEmber Lighting got 1,516 leads at $35.06 each in 8 weeks. Book a free strategy call.",
         "h1": "Marketing for<br><span class=\"gold\">Permanent Lighting Companies.</span>",
         "lede": "Meta lead ads and landing pages for permanent and holiday lighting installers, from a home service marketing agency that has run lighting campaigns in California, Montana and Utah.",
         "cases_sub": "Numbers from the client's own Meta ad account, with the time frame it took.",
@@ -231,7 +291,7 @@ TRADES = [
 
 def build(t):
     url = f"https://fieldforcemedia.com/{t['slug']}.html"
-    faqs = list(COMMON_FAQS)
+    faqs = list(t.get("extra_faqs", [])) + list(COMMON_FAQS)
     if t["cpl_faq"]:
         faqs.insert(0, t["cpl_faq"])
 
@@ -284,6 +344,9 @@ def build(t):
     h1 = t["h1"].replace('class="gold"', 'class="hl"').replace("<br>", " <br>")  # space so it reads right when the break is hidden on phones
 
     plain_title = strip_tags(t["title"])
+    fl_line = 'Or get a <a href="free-look.html">free look at your Google profile and site</a>: 3 fixes by email, no call needed.'
+    fl_band = f'\n    <p class="do-trades plain fl-ask">{fl_line}</p>' if t.get("free_look") else ""
+    fl_cta = f'\n    <p class="fl-or">{fl_line}</p>' if t.get("free_look") else ""
     return f"""<!DOCTYPE html>
 <html lang="en">
 <head>
@@ -331,7 +394,7 @@ def build(t):
 <!-- PROOF -->
 <section class="h2s s-dark hsec" id="results" aria-labelledby="res-h" style="padding-top:1rem">
   <div class="w2">
-    <h2 class="lp-h" id="res-h">{t["trade"]} results we've tracked.</h2>
+    <h2 class="lp-h" id="res-h">{t.get("heading_trade", t["trade"])} results we've tracked.</h2>
     <p class="lp-lede">{t["cases_sub"]}</p>
     <div class="rtrack r{min(n, 3)}" id="rtrack" tabindex="0" aria-label="Client results">
 {cards}
@@ -339,7 +402,7 @@ def build(t):
     <div class="stories faq2">
 {stories}
     </div>{extra}
-    <div class="svc-cta cut book-band"><div><h3>Want results like these?</h3><p>Book a free 30-minute strategy call. We'll look at your business and your market and tell you what would move the needle.</p></div><a href="contact.html" class="hb">Book a free strategy call</a></div>
+    <div class="svc-cta cut book-band"><div><h3>Want results like these?</h3><p>Book a free 30-minute strategy call. We'll look at your business and your market and tell you what would move the needle.</p></div><a href="contact.html" class="hb">Book a free strategy call</a></div>{fl_band}
   </div>
 </section>
 
@@ -353,7 +416,7 @@ def build(t):
     </ul>
   </div>
 </section>
-
+{t.get("extra_sections", "")}
 <!-- SITES -->
 <section class="h2s s-dark hsec" aria-labelledby="sites-h">
   <div class="w2">
@@ -368,7 +431,7 @@ def build(t):
 <!-- FAQ -->
 <section class="h2s s-light hsec" aria-labelledby="faq-h">
   <div class="w2">
-    <h2 class="lp-h" id="faq-h">{t["trade"]} marketing <span class="hl">questions.</span></h2>
+    <h2 class="lp-h" id="faq-h">{t.get("heading_trade", t["trade"])} marketing <span class="hl">questions.</span></h2>
     <div class="faq2 faq3">
 
 {faq_html(faqs)}
@@ -382,7 +445,7 @@ def build(t):
   <div class="w2">
     <h2 class="h2-title">Ready to grow your <span class="hl">{t["short"]} business?</span></h2>
     <p>Book a free 30-minute strategy call. We'll look at your business, your market and your revenue goal, and give you a clear picture of what to do next.</p>
-    <a href="contact.html" class="hb hb-gold">Book a free strategy call</a>
+    <a href="contact.html" class="hb hb-gold">Book a free strategy call</a>{fl_cta}
     <p class="fine">Month-to-month terms. Cancel with 15 days' notice.</p>
   </div>
 </section>
