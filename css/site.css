@@ -136,3 +136,23 @@
 /* Free look ask on trade pages (second option beside the strategy call) */
 .fl-ask a, .fl-or a { color: var(--a); text-decoration: underline; text-underline-offset: 3px; }
 .fl-or { margin: 1rem auto 0; color: var(--muted); max-width: 52ch; }
+
+/* Trade pages: cost per lead table + numbered first-90-days list */
+.cpl-wrap { overflow-x: auto; margin-top: 1.6rem; }
+.cpl { width: 100%; min-width: 520px; border-collapse: collapse; font-variant-numeric: tabular-nums; }
+.cpl th, .cpl td { text-align: left; padding: 0.8rem 0.9rem 0.8rem 0; border-bottom: 2px solid var(--tone-2); }
+.cpl th { font-family: 'Montserrat', sans-serif; font-weight: 800; font-size: 0.85rem; color: var(--muted); }
+.cpl td:nth-child(4) { font-family: 'Montserrat', sans-serif; font-weight: 900; color: var(--a); }
+.do-list.steps { counter-reset: step; }
+.do-list.steps b::before { counter-increment: step; content: counter(step) ". "; color: var(--a); }
+.updated { margin-top: 1.2rem; color: var(--muted); font-size: 0.85rem; }
+@media (max-width: 640px) {
+  .cpl { min-width: 0; }
+  .cpl thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
+  .cpl tr { display: grid; grid-template-columns: 1fr auto; gap: 0.15rem 1rem; padding: 0.9rem 0; border-bottom: 2px solid var(--tone-2); }
+  .cpl td { border: 0; padding: 0; }
+  .cpl td[data-label="Client"] { font-weight: 700; }
+  .cpl td[data-label="Cost per lead"] { grid-column: 2; grid-row: 1 / span 2; align-self: center; font-size: 1.4rem; }
+  .cpl td[data-label="Trade"], .cpl td[data-label="Leads"], .cpl td[data-label="Dates"] { color: var(--muted); font-size: 0.9rem; grid-column: 1; }
+  .cpl td[data-label="Leads"]::after { content: " leads"; }
+}

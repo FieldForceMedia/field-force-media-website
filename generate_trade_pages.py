@@ -114,6 +114,58 @@ def _rows(items):
     return "\n".join(f'      <li><div class="row"><b>{b}</b><span>{s}</span></div></li>' for b, s in items)
 
 
+CPL_TABLE = """    <div class="cpl-wrap" tabindex="0" aria-label="Cost per lead table">
+    <table class="cpl">
+      <thead><tr><th scope="col">Client</th><th scope="col">Trade</th><th scope="col">Leads</th><th scope="col">Cost per lead</th><th scope="col">Dates</th></tr></thead>
+      <tbody>
+        <tr><td data-label="Client">Valley Pest Control</td><td data-label="Trade">Pest control</td><td data-label="Leads">148</td><td data-label="Cost per lead">$34.52</td><td data-label="Dates">Jul 8 &ndash; Oct 19, 2026</td></tr>
+        <tr><td data-label="Client">Source Pest Control</td><td data-label="Trade">Pest control</td><td data-label="Leads">91</td><td data-label="Cost per lead">$35.22</td><td data-label="Dates">Oct 8 &ndash; Nov 11, 2026</td></tr>
+        <tr><td data-label="Client">bluEmber Lighting</td><td data-label="Trade">Permanent lighting</td><td data-label="Leads">2,512</td><td data-label="Cost per lead">$37.79</td><td data-label="Dates">Sep 15 &ndash; Dec 21, 2026</td></tr>
+      </tbody>
+    </table>
+    </div>"""
+
+
+def cost_section(trade_words):
+    return f"""
+<!-- COST -->
+<section class="h2s s-light hsec" aria-labelledby="cost-h">
+  <div class="w2">
+    <h2 class="lp-h" id="cost-h">What leads have cost our clients.</h2>
+    <p class="lp-lede">Real numbers from our clients' own Meta ad accounts, with the dates. Your cost will depend on your town, your offer and the season, so we give you a realistic range for {trade_words} after we've looked at your area, not before.</p>
+{CPL_TABLE}
+    <p class="do-trades plain">Ad spend is paid by you, straight to Meta or Google, on your own card. Our fee is separate and month to month, and your budget never goes up without your OK.</p>
+  </div>
+</section>
+"""
+
+
+def timeline_section(first_month_line):
+    return _section("dark", "plan-h", "Your first 90 days.",
+        "What happens after you say yes, week by week.", _rows([
+        ("Week 1: access and plan.", "Your ad account, page and Google profile stay in your name. We get manager access, pick the offer and the towns you want to work, and set a starting budget with you."),
+        ("Week 2: build.", first_month_line),
+        ("Weeks 3 to 4: launch.", "Ads go live. Our goal is your first qualified lead within 14 days of having your access and assets."),
+        ("Month 2: cut and double down.", "We turn off what isn't booking jobs and move the budget to what is. You get a plain report: leads, cost per lead, and what we changed."),
+        ("Month 3: build the base.", "Google profile, reviews and follow-up, so leads keep coming when you pause ads."),
+    ]), numbered=True)
+
+
+def _section(tone, hid, h2, lede, rows, after="", numbered=False):
+    cls = "do-list wide" + (" steps" if numbered else "")
+    return f"""
+<section class="h2s s-{tone} hsec" aria-labelledby="{hid}">
+  <div class="w2">
+    <h2 class="lp-h" id="{hid}">{h2}</h2>
+    <p class="lp-lede">{lede}</p>
+    <{"ol" if numbered else "ul"} class="{cls}">
+{rows}
+    </{"ol" if numbered else "ul"}>{after}
+  </div>
+</section>
+"""
+
+
 ADS_ROWS = _rows([
     ("A fixed small package, not a percent off.", "\"10 exterior windows for $97\" has run for 16 months. The homeowner knows exactly what they get, and the owner knows exactly what it costs to do."),
     ("A local reason to clean.", "Salt air on the coast, hard water spots in the desert, pollen in spring. Naming what's on the glass in your town beats \"sparkling clean windows\"."),
@@ -152,6 +204,41 @@ WINDOW_SECTIONS = f"""
   </div>
 </section>
 """
+
+WINDOW_SECTIONS += _section("light", "mist-h", "Window cleaning marketing mistakes we fix most.",
+    "Most window cleaning companies we talk to are doing at least two of these.", _rows([
+    ("A percent-off offer.", "Homeowners don't know your normal price, so \"20% off\" means nothing. A set package with a real price tells them exactly what they get."),
+    ("Ad clicks that land on the homepage.", "Someone who taps an ad wants a price. Send them to one page with one ask: get a quote."),
+    ("Slow replies.", "A lead from an ad goes cold in hours. We send every lead to your phone the minute it comes in, so you can text back while they're still looking."),
+    ("Marketing only when the calendar is empty.", "Ads take a few weeks to find their footing. Start before the busy season, not in the middle of a slow week."),
+    ("A Google profile that never changes.", "No new photos, no new reviews, no replies. Homeowners compare profiles before they call, and so does Google."),
+]))
+WINDOW_SECTIONS += cost_section("window cleaning")
+WINDOW_SECTIONS += timeline_section("Ads built for window cleaning: before and after photos and short videos from your own jobs, your package and your price. We point them at one quote page and send every lead straight to your phone.")
+
+
+PEST_FAQS = [
+    ("Do Facebook ads work for pest control?",
+     "Yes. Pest control is a problem people act on the day they see it, and Facebook and Instagram ads put your company in front of homeowners in your service area before they search. Our pest control clients got leads at $34.52 and $35.22 each from Meta ads (dates on this page)."),
+    ("What offer should a pest control company run?",
+     "Lead with what makes you safe to let into a home: your guarantee, the same technician every visit, and a clear first-service price. Valley Pest Control's ads were built on its Total Shield guarantee and its same-technician promise."),
+    ("Should I keep ads running in the winter?",
+     "Usually yes, at a lower budget. Rodents and indoor pests keep calls coming in cold months, and it keeps your ads from starting cold in spring. We set the budget by season with you."),
+]
+
+PEST_SECTIONS = _section("dark", "pads-h", "What's working in pest control ads.",
+    "What we've seen in the pest control campaigns we've run, and in the pest control ads that run the longest on Facebook.", _rows([
+    ("A guarantee people can repeat.", "Valley Pest Control's ads led with its Total Shield guarantee. A simple promise beats a list of pests."),
+    ("The same technician every time.", "Homeowners are letting someone into their house. Saying who comes, and that it's the same person every visit, answers the biggest worry."),
+    ("A call-first page.", "Pest problems feel urgent. A big call button and a short form at the top get more calls than a page full of services."),
+    ("A plan after the first service.", "Quarterly service turns one job into a customer for years. The first ad pays for the customer; the plan pays you."),
+])) + _section("light", "pmist-h", "Pest control marketing mistakes we fix most.",
+    "Most pest control companies we talk to are doing at least two of these.", _rows([
+    ("Listing every pest you treat.", "Lead with the problem people have right now in your area and the promise you make. Put the full list on the website."),
+    ("No phone number in the ad's first screen.", "Many pest control leads want to call, not fill out a form. Give them both."),
+    ("Slow replies.", "We send every lead to your phone the minute it comes in, so you can call back while they're still looking."),
+    ("No follow-up after the first service.", "Ask every customer for a Google review and offer the plan before the technician leaves."),
+])) + cost_section("pest control") + timeline_section("Ads built for pest control: your guarantee, your technicians and your first-service offer, with photos and short videos from real jobs. Every lead goes straight to your phone.")
 
 
 TRADES = [
@@ -215,6 +302,10 @@ TRADES = [
         "extra_proof": None,
         "sites_h2": "Pest control sites we've built.",
         "sites": ["valley", "source"],
+        "heading_trade": "Pest control",
+        "free_look": True,
+        "extra_faqs": PEST_FAQS,
+        "extra_sections": PEST_SECTIONS,
         "cpl_faq": ("What do Meta ad leads cost for a pest control company?",
                     "It depends on your market, your offer and the season, so we won't quote a number before we've seen your business. For reference: Valley Pest Control paid $34.52 per lead (148 leads, Jul 8 &ndash; Oct 19, 2026) and Source Pest Control paid $35.22 per lead (91 leads, Oct 8 &ndash; Nov 11, 2026)."),
         "services": [
@@ -305,7 +396,7 @@ def build(t):
                 "serviceType": f"Marketing for {t['plural']}",
                 "description": strip_tags(t["lede"]),
                 "url": url,
-                "provider": {"@type": "ProfessionalService", "@id": "https://fieldforcemedia.com/#organization", "name": "Field Force Media", "telephone": "+1-385-543-3158", "url": "https://fieldforcemedia.com"},
+                "provider": {"@type": "ProfessionalService", "@id": "https://fieldforcemedia.com/#organization", "name": "Field Force Media", "telephone": "+1-385-543-3158", "url": "https://fieldforcemedia.com", "sameAs": ["https://www.instagram.com/fieldforcemedia", "https://www.facebook.com/profile.php?id=61589489346007"]},
                 "areaServed": {"@type": "Country", "name": "United States"},
                 "audience": {"@type": "BusinessAudience", "audienceType": strip_tags(t["plural"]).capitalize()},
             },
@@ -438,6 +529,7 @@ def build(t):
 
     </div>
     <p class="do-trades plain">We also do marketing for {other_links} companies, and every other home service trade. <a href="services.html">See all our services</a>.</p>
+    <p class="updated">Updated December 2026.</p>
   </div>
 </section>
 
